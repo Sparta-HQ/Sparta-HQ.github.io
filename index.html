@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPARTA Algo & Risk HQ — MT5 EAs & Drawdown Unlockers</title>
+  <style>
+    :root {
+      --bg: #141820;
+      --card: #1c222d;
+      --border: #2a3242;
+      --gold: #ffd700;
+      --cyan: #00bfff;
+      --green: #2dd278;
+      --text: #eef2f7;
+      --muted: #9aa5b4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .brand { font-size: 1.4rem; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+    .lang-btns button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .lang-btns button.active { border-color: var(--gold); color: var(--gold); }
+    .hero { text-align: center; padding: 36px 10px; }
+    .hero h1 { font-size: 2rem; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 700px; margin: 0 auto 24px; }
+    .cta-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 14px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.2s; }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-gold:hover { opacity: 0.9; }
+    .btn-outline { border: 1px solid var(--cyan); color: var(--cyan); }
+    .btn-outline:hover { background: rgba(0, 191, 255, 0.1); }
+    .steps { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 20px 0 32px; }
+    .steps h2 { color: var(--gold); margin-bottom: 14px; font-size: 1.3rem; }
+    .steps ol { padding-left: 20px; }
+    .steps li { margin-bottom: 10px; }
+    .code-badge { background: #10141b; border: 1px dashed var(--gold); color: var(--gold); padding: 2px 8px; border-radius: 4px; font-family: monospace; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 36px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { color: var(--cyan); margin-bottom: 8px; font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+    .tag { display: inline-block; font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; background: rgba(45, 210, 120, 0.15); color: var(--green); font-weight: 700; margin-bottom: 10px; }
+    footer { text-align: center; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--cyan); text-decoration: none; }
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">⚔️ SPARTA ALGO & RISK HQ</div>
+    <div class="lang-btns">
+      <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+      <button onclick="setLang('zh')" id="btn-zh">中文</button>
+      <button onclick="setLang('ru')" id="btn-ru">RU</button>
+    </div>
+  </header>
+
+  <!-- ENGLISH -->
+  <div data-lang="en" class="visible">
+    <section class="hero">
+      <h1>Get Paid MT5 PRO Versions for Free</h1>
+      <p>Autonomous grid systems, multi-currency drawdown unlockers, and real-time risk control panels for MetaTrader 5.</p>
+      <div class="cta-group">
+        <a href="https://roboforex.com/en/?a=yxjw" target="_blank" class="btn btn-gold">1. Open RoboForex Account (Code: yxjw)</a>
+        <a href="https://t.me/Sparta_HQ" target="_blank" class="btn btn-outline">Telegram Channel (@Sparta_HQ)</a>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>🎁 How to Claim Your Personal PRO .ex5 File</h2>
+      <ol>
+        <li>Leave an honest review on <strong>MQL5 Market</strong> (Reviews tab) for the product you want.</li>
+        <li>Open a live MT5 account (ProCent or ECN) via <a href="https://roboforex.com/en/?a=yxjw" target="_blank" style="color:var(--cyan);">our RoboForex partner link</a> or enter Partner Code <span class="code-badge">yxjw</span>.</li>
+        <li>Send your <strong>review screenshot + MT5 account number + EA name</strong> to Telegram <a href="https://t.me/Vit_Sparta" target="_blank" style="color:var(--cyan);">@Vit_Sparta</a> or Email <strong>Nocsus2007@gmail.com</strong>.</li>
+        <li>I will compile your account number directly into the EA code and send your personal <strong>.ex5 + .set</strong> presets.</li>
+      </ol>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">FLAGSHIP RECOVERY</span>
+          <h3>Unlocker AllPairs Turbo PRO</h3>
+          <p>Recovers drawdown on up to 16 pairs simultaneously using an auto-scaling 3-thread Gold (XAUUSD) engine, live netting, and Global Zero-Exit.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">DONOR & RSI ENGINE</span>
+          <h3>Unlocker Donor & RSI PRO</h3>
+          <p>Unlocks up to 16 pairs using profits from your own Donor EA or built-in RSI wave engine with paired deepest-leg trimming.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">AUTONOMOUS GRID</span>
+          <h3>SPARTA RSI+ PRO & Risk HQ</h3>
+          <p>3-layer grid EA + master console with automatic weekly bans on weak pairs. Start from $10 on ProCent.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">RISK CONSOLE</span>
+          <h3>Symbol Equity Guard PRO</h3>
+          <p>Live multi-pair analytics, Auto-Stop, Auto-Lock hedge, Pair & Total % TP/SL, and instant Telegram/Email alerts.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CHINESE -->
+  <div data-lang="zh">
+    <section class="hero">
+      <h1>免费获取全部 MT5 PRO 完整版</h1>
+      <p>MetaTrader 5 全自动网格系统、多货币对浮亏解锁面板以及实时账户风控控制台。</p>
+      <div class="cta-group">
+        <a href="https://roboforex.com/en/?a=yxjw" target="_blank" class="btn btn-gold">1. 注册 RoboForex 账户 (推荐码: yxjw)</a>
+        <a href="https://t.me/Sparta_HQ" target="_blank" class="btn btn-outline">Telegram 频道 (@Sparta_HQ)</a>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>🎁 免费领取专属 PRO 版 (.ex5) 步骤</h2>
+      <ol>
+        <li>在 <strong>MQL5 市场</strong>为您需要的产品留下真实好评并截图。</li>
+        <li>通过 <a href="https://roboforex.com/en/?a=yxjw" target="_blank" style="color:var(--cyan);">RoboForex 合作链接</a> 注册真实 MT5 账户（ProCent 或 ECN），或手动填写推荐码 <span class="code-badge">yxjw</span>。</li>
+        <li>将 <strong>好评截图 + MT5 交易账号 + 所需 EA 名称</strong> 发送至 Telegram <a href="https://t.me/Vit_Sparta" target="_blank" style="color:var(--cyan);">@Vit_Sparta</a> 或邮箱 <strong>Nocsus2007@gmail.com</strong>。</li>
+        <li>验证后，我将把您的交易账号编译进程序并立即发送专属 <strong>.ex5 文件和 .set 参数包</strong>。</li>
+      </ol>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">旗舰解锁工具</span>
+          <h3>Unlocker AllPairs Turbo PRO</h3>
+          <p>支持最多 16 个货币对队列解锁，内置三线程黄金 (XAUUSD) 引擎自动缩放手数、实时对冲减仓与全局零浮亏平仓。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">外部盈利协同</span>
+          <h3>Unlocker Donor & RSI PRO</h3>
+          <p>支持最多 16 个货币对，利用您自己的盈利 EA 或内置 RSI 波段引擎产生的利润自动消化亏损单。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">全自动网格</span>
+          <h3>SPARTA RSI+ PRO & Risk HQ</h3>
+          <p>三层网格 EA + 主控台，每周自动屏蔽弱势货币对。ProCent 账户 10 美元即可启动。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">风控控制台</span>
+          <h3>Symbol Equity Guard PRO</h3>
+          <p>多货币对实时盈亏效率表、自动止损、自动锁仓、百分比止盈止损以及 Telegram/邮件即时推送。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div data-lang="ru">
+    <section class="hero">
+      <h1>Получите PRO-версии для MT5 бесплатно</h1>
+      <p>Автономные сеточные системы, мультивалютные разгрузчики просадки и панели контроля рисков для MetaTrader 5.</p>
+      <div class="cta-group">
+        <a href="https://roboforex.com/en/?a=yxjw" target="_blank" class="btn btn-gold">1. Открыть счет RoboForex (Код: yxjw)</a>
+        <a href="https://t.me/Sparta_HQ" target="_blank" class="btn btn-outline">Telegram-канал (@Sparta_HQ)</a>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>🎁 Как получить персональный PRO-файл (.ex5)</h2>
+      <ol>
+        <li>Оставьте честный отзыв на <strong>MQL5 Market</strong> (вкладка Отзывы) на нужный продукт.</li>
+        <li>Откройте реальный счет MT5 (ProCent или ECN) по <a href="https://roboforex.com/en/?a=yxjw" target="_blank" style="color:var(--cyan);">партнерской ссылке RoboForex</a> или укажите код партнера <span class="code-badge">yxjw</span>.</li>
+        <li>Отправьте <strong>скриншот отзыва + номер счета MT5 + название советника</strong> в Telegram <a href="https://t.me/Vit_Sparta" target="_blank" style="color:var(--cyan);">@Vit_Sparta</a> или на почту <strong>Nocsus2007@gmail.com</strong>.</li>
+        <li>Я вошью номер вашего счета в код советника и сразу отправлю личный файл <strong>.ex5 + готовые сеты (.set)</strong>.</li>
+      </ol>
+    </section>
+
+   <section class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">ФЛАГМАН РАЗГРУЗКИ</span>
+          <h3>Unlocker AllPairs Turbo PRO</h3>
+          <p>Выводит из просадки до 16 пар за счет 3-поточного движка на золоте (XAUUSD), живого неттинга и общего безубытка.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">АВТО-СЕТКА</span>
+          <h3>SPARTA RSI+ PRO & Risk HQ</h3>
+          <p>3-слойный сеточник + мастер-консоль с автобаном слабых пар на неделю. Старт от $10 на ProCent.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">РИСК-ПАНЕЛЬ</span>
+          <h3>Symbol Equity Guard PRO</h3>
+          <p>Аналитика по всем парам, Auto-Stop, Auto-Lock замок, TP/SL в % от баланса и отчеты в Telegram/Email.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Support & Delivery: <a href="https://t.me/Vit_Sparta">@Vit_Sparta</a> | Email: <a href="mailto:Nocsus2007@gmail.com">Nocsus2007@gmail.com</a>
+  </footer>
+</div>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('visible'));
+    document.querySelector('[data-lang="' + lang + '"]').classList.add('visible');
+    document.querySelectorAll('.lang-btns button').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('btn-' + lang).classList.add('active');
+  }
+</script>
+</body>
+</html>
