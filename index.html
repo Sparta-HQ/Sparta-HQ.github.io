@@ -1,227 +1,395 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPARTA Algo & Risk HQ — MT5 EAs & Drawdown Unlockers</title>
-  <style>
-    :root {
-      --bg: #141820;
-      --card: #1c222d;
-      --border: #2a3242;
-      --gold: #ffd700;
-      --cyan: #00bfff;
-      --green: #2dd278;
-      --text: #eef2f7;
-      --muted: #9aa5b4;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-    .brand { font-size: 1.4rem; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
-    .lang-btns button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    .lang-btns button.active { border-color: var(--gold); color: var(--gold); }
-    .hero { text-align: center; padding: 36px 10px; }
-    .hero h1 { font-size: 2rem; margin-bottom: 12px; }
-    .hero p { color: var(--muted); max-width: 700px; margin: 0 auto 24px; }
-    .cta-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 14px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.2s; }
-    .btn-gold { background: var(--gold); color: #111; }
-    .btn-gold:hover { opacity: 0.9; }
-    .btn-outline { border: 1px solid var(--cyan); color: var(--cyan); }
-    .btn-outline:hover { background: rgba(0, 191, 255, 0.1); }
-    .steps { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 20px 0 32px; }
-    .steps h2 { color: var(--gold); margin-bottom: 14px; font-size: 1.3rem; }
-    .steps ol { padding-left: 20px; }
-    .steps li { margin-bottom: 10px; }
-    .code-badge { background: #10141b; border: 1px dashed var(--gold); color: var(--gold); padding: 2px 8px; border-radius: 4px; font-family: monospace; font-weight: bold; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 36px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { color: var(--cyan); margin-bottom: 8px; font-size: 1.15rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
-    .tag { display: inline-block; font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; background: rgba(45, 210, 120, 0.15); color: var(--green); font-weight: 700; margin-bottom: 10px; }
-    footer { text-align: center; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
-    footer a { color: var(--cyan); text-decoration: none; }
-    [data-lang] { display: none; }
-    [data-lang].visible { display: block; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARTA Algo & Risk HQ — MT5 PRO Versions Free</title>
+<link rel="preconnect" href="https:googleapis.com">
+<link rel="preconnect" href="https:gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg: #0b0e14;
+--card: #131822;
+--border: #232b3a;
+--text: #e6ebf5;
+--muted: #9aa5b8;
+--gold: #f5b82e;
+--gold-hover: #ffca4b;
+}
+• { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+background: var(--bg);
+color: var(--text);
+font-family: 'Inter', 'Noto Sans SC', sans-serif;
+font-size: 15px;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+padding-bottom: 50px;
+}
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+header {
+border-bottom: 1px solid var(--border);
+padding: 14px 0;
+background: rgba(11, 14, 20, 0.96);
+position: sticky; top: 0; z-index: 10;
+}
+.top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-weight: 700; font-size: 16px; letter-spacing: 0.3px; color: #fff; }
+.brand span { color: var(--gold); }
+.top-contacts { font-size: 13px; color: var(--muted); }
+.top-contacts a { color: var(--gold); text-decoration: none; }
+.lang-switch { display: flex; gap: 6px; }
+.lang-btn {
+background: var(--card); color: var(--muted); border: 1px solid var(--border);
+padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.lang-btn.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
+.hero { padding: 36px 0 24px; }
+.hero h1 { font-size: 26px; font-weight: 700; line-height: 1.35; margin-bottom: 14px; color: #fff; }
+.hero-box {
+background: var(--card); border: 1px solid var(--border);
+border-radius: 12px; padding: 22px 24px; margin-bottom: 24px;
+}
+.hero-box p { color: var(--text); font-size: 14.5px; margin-bottom: 10px; }
+.hero-box p:last-child { margin-bottom: 0; }
+.bonus-note {
+margin-top: 14px; padding: 12px 14px; background: rgba(245, 184, 46, 0.08);
+border-left: 3px solid var(--gold); border-radius: 6px; color: #fff; font-size: 14px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 32px; }
+@media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+.card {
+background: var(--card); border: 1px solid var(--border);
+border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.badge { font-size: 11px; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+.card h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.card-body-text { font-size: 13.5px; color: var(--text); line-height: 1.55; margin-bottom: 16px; }
+.card-body-text ul { margin: 8px 0 8px 18px; }
+.card-body-text li { margin-bottom: 6px; color: var(--text); }
+.code-box {
+background: #0b0e14; border: 1px dashed var(--border); border-radius: 8px;
+padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 14px;
+}
+.btn-row { display: flex; gap: 10px; }
+.btn {
+flex: 1; height: 42px; display: inline-flex; align-items: center; justify-content: center;
+border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: 0.2s;
+}
+.btn-primary { background: var(--gold); color: #0b0e14; }
+.btn-primary:hover { background: var(--gold-hover); }
+.btn-secondary { background: #1c2331; color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--gold); }
+.section-title { font-size: 20px; font-weight: 700; margin: 32px 0 16px; color: #fff; }
+.shot-img {
+width: 100%; height: 225px; object-fit: cover; border-radius: 8px;
+border: 1px solid var(--border); margin-bottom: 14px; background: #090c10;
+}
+.strategy-box {
+background: var(--card); border: 1px solid var(--border);
+border-radius: 12px; padding: 22px 24px; margin-bottom: 34px;
+}
+.strategy-box h3 { font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+.strategy-box p, .strategy-box li { font-size: 14px; color: var(--text); margin-bottom: 8px; }
+.strategy-box ul, .strategy-box ol { margin-left: 20px; margin-bottom: 12px; }
+.strategy-box a { color: var(--gold); text-decoration: underline; }
+.moses-quote {
+margin-top: 14px; padding: 14px 16px; background: #0b0e14;
+border: 1px solid var(--border); border-left: 3px solid var(--gold);
+border-radius: 8px; font-size: 14.5px; color: #fff; font-weight: 500;
+}
+.toast {
+position: fixed; bottom: 20px; right: 20px; background: var(--gold); color: #0b0e14;
+padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; display: none; z-index: 99;
+}
+</style>
 </head>
-<body>
-<div class="container">
-  <header>
-    <div class="brand">⚔️ SPARTA ALGO & RISK HQ</div>
-    <div class="lang-btns">
-      <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
-      <button onclick="setLang('zh')" id="btn-zh">中文</button>
-      <button onclick="setLang('ru')" id="btn-ru">RU</button>
-    </div>
-  </header>
-
-  <!-- ENGLISH -->
-  <div data-lang="en" class="visible">
-    <section class="hero">
-      <h1>Get Paid MT5 PRO Versions for Free</h1>
-      <p>Autonomous grid systems, multi-currency drawdown unlockers, and real-time risk control panels for MetaTrader 5.</p>
-      <div class="cta-group">
-        <a href="https://roboforex.com/en/?a=yxjw" target="_blank" class="btn btn-gold">1. Open RoboForex Account (Code: yxjw)</a>
-        <a href="https://t.me/Sparta_HQ" target="_blank" class="btn btn-outline">Telegram Channel (@Sparta_HQ)</a>
-      </div>
-    </section>
-
-    <section class="steps">
-      <h2>🎁 How to Claim Your Personal PRO .ex5 File</h2>
-      <ol>
-        <li>Leave an honest review on <strong>MQL5 Market</strong> (Reviews tab) for the product you want.</li>
-        <li>Open a live MT5 account (ProCent or ECN) via <a href="https://roboforex.com/en/?a=yxjw" target="_blank" style="color:var(--cyan);">our RoboForex partner link</a> or enter Partner Code <span class="code-badge">yxjw</span>.</li>
-        <li>Send your <strong>review screenshot + MT5 account number + EA name</strong> to Telegram <a href="https://t.me/Vit_Sparta" target="_blank" style="color:var(--cyan);">@Vit_Sparta</a> or Email <strong>Nocsus2007@gmail.com</strong>.</li>
-        <li>I will compile your account number directly into the EA code and send your personal <strong>.ex5 + .set</strong> presets.</li>
-      </ol>
-    </section>
-
-    <section class="grid">
-      <div class="card">
-        <div>
-          <span class="tag">FLAGSHIP RECOVERY</span>
-          <h3>Unlocker AllPairs Turbo PRO</h3>
-          <p>Recovers drawdown on up to 16 pairs simultaneously using an auto-scaling 3-thread Gold (XAUUSD) engine, live netting, and Global Zero-Exit.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag">DONOR & RSI ENGINE</span>
-          <h3>Unlocker Donor & RSI PRO</h3>
-          <p>Unlocks up to 16 pairs using profits from your own Donor EA or built-in RSI wave engine with paired deepest-leg trimming.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag">AUTONOMOUS GRID</span>
-          <h3>SPARTA RSI+ PRO & Risk HQ</h3>
-          <p>3-layer grid EA + master console with automatic weekly bans on weak pairs. Start from $10 on ProCent.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag">RISK CONSOLE</span>
-          <h3>Symbol Equity Guard PRO</h3>
-          <p>Live multi-pair analytics, Auto-Stop, Auto-Lock hedge, Pair & Total % TP/SL, and instant Telegram/Email alerts.</p>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- CHINESE -->
-  <div data-lang="zh">
-    <section class="hero">
-      <h1>免费获取全部 MT5 PRO 完整版</h1>
-      <p>MetaTrader 5 全自动网格系统、多货币对浮亏解锁面板以及实时账户风控控制台。</p>
-      <div class="cta-group">
-        <a href="https://roboforex.com/en/?a=yxjw" target="_blank" class="btn btn-gold">1. 注册 RoboForex 账户 (推荐码: yxjw)</a>
-        <a href="https://t.me/Sparta_HQ" target="_blank" class="btn btn-outline">Telegram 频道 (@Sparta_HQ)</a>
-      </div>
-    </section>
-
-    <section class="steps">
-      <h2>🎁 免费领取专属 PRO 版 (.ex5) 步骤</h2>
-      <ol>
-        <li>在 <strong>MQL5 市场</strong>为您需要的产品留下真实好评并截图。</li>
-        <li>通过 <a href="https://roboforex.com/en/?a=yxjw" target="_blank" style="color:var(--cyan);">RoboForex 合作链接</a> 注册真实 MT5 账户（ProCent 或 ECN），或手动填写推荐码 <span class="code-badge">yxjw</span>。</li>
-        <li>将 <strong>好评截图 + MT5 交易账号 + 所需 EA 名称</strong> 发送至 Telegram <a href="https://t.me/Vit_Sparta" target="_blank" style="color:var(--cyan);">@Vit_Sparta</a> 或邮箱 <strong>Nocsus2007@gmail.com</strong>。</li>
-        <li>验证后，我将把您的交易账号编译进程序并立即发送专属 <strong>.ex5 文件和 .set 参数包</strong>。</li>
-      </ol>
-    </section>
-
-    <section class="grid">
-      <div class="card">
-        <div>
-          <span class="tag">旗舰解锁工具</span>
-          <h3>Unlocker AllPairs Turbo PRO</h3>
-          <p>支持最多 16 个货币对队列解锁，内置三线程黄金 (XAUUSD) 引擎自动缩放手数、实时对冲减仓与全局零浮亏平仓。</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag">外部盈利协同</span>
-          <h3>Unlocker Donor & RSI PRO</h3>
-          <p>支持最多 16 个货币对，利用您自己的盈利 EA 或内置 RSI 波段引擎产生的利润自动消化亏损单。</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag">全自动网格</span>
-          <h3>SPARTA RSI+ PRO & Risk HQ</h3>
-          <p>三层网格 EA + 主控台，每周自动屏蔽弱势货币对。ProCent 账户 10 美元即可启动。</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag">风控控制台</span>
-          <h3>Symbol Equity Guard PRO</h3>
-          <p>多货币对实时盈亏效率表、自动止损、自动锁仓、百分比止盈止损以及 Telegram/邮件即时推送。</p>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- RUSSIAN -->
-  <div data-lang="ru">
-    <section class="hero">
-      <h1>Получите PRO-версии для MT5 бесплатно</h1>
-      <p>Автономные сеточные системы, мультивалютные разгрузчики просадки и панели контроля рисков для MetaTrader 5.</p>
-      <div class="cta-group">
-        <a href="https://roboforex.com/en/?a=yxjw" target="_blank" class="btn btn-gold">1. Открыть счет RoboForex (Код: yxjw)</a>
-        <a href="https://t.me/Sparta_HQ" target="_blank" class="btn btn-outline">Telegram-канал (@Sparta_HQ)</a>
-      </div>
-    </section>
-
-    <section class="steps">
-      <h2>🎁 Как получить персональный PRO-файл (.ex5)</h2>
-      <ol>
-        <li>Оставьте честный отзыв на <strong>MQL5 Market</strong> (вкладка Отзывы) на нужный продукт.</li>
-        <li>Откройте реальный счет MT5 (ProCent или ECN) по <a href="https://roboforex.com/en/?a=yxjw" target="_blank" style="color:var(--cyan);">партнерской ссылке RoboForex</a> или укажите код партнера <span class="code-badge">yxjw</span>.</li>
-        <li>Отправьте <strong>скриншот отзыва + номер счета MT5 + название советника</strong> в Telegram <a href="https://t.me/Vit_Sparta" target="_blank" style="color:var(--cyan);">@Vit_Sparta</a> или на почту <strong>Nocsus2007@gmail.com</strong>.</li>
-        <li>Я вошью номер вашего счета в код советника и сразу отправлю личный файл <strong>.ex5 + готовые сеты (.set)</strong>.</li>
-      </ol>
-    </section>
-
-   <section class="grid">
-      <div class="card">
-        <div>
-          <span class="tag">ФЛАГМАН РАЗГРУЗКИ</span>
-          <h3>Unlocker AllPairs Turbo PRO</h3>
-          <p>Выводит из просадки до 16 пар за счет 3-поточного движка на золоте (XAUUSD), живого неттинга и общего безубытка.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag">АВТО-СЕТКА</span>
-          <h3>SPARTA RSI+ PRO & Risk HQ</h3>
-          <p>3-слойный сеточник + мастер-консоль с автобаном слабых пар на неделю. Старт от $10 на ProCent.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag">РИСК-ПАНЕЛЬ</span>
-          <h3>Symbol Equity Guard PRO</h3>
-          <p>Аналитика по всем парам, Auto-Stop, Auto-Lock замок, TP/SL в % от баланса и отчеты в Telegram/Email.</p>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    Support & Delivery: <a href="https://t.me/Vit_Sparta">@Vit_Sparta</a> | Email: <a href="mailto:Nocsus2007@gmail.com">Nocsus2007@gmail.com</a>
-  </footer>
+</body>
+<header>
+<div class="wrap top-bar">
+<div class="brand">⚔️ SPARTA <span>Algo & Risk HQ</span></div>
+<div class="top-contacts">📩 Telegram: <a href="https://t.me/Vit_Sparta" target="_blank">@Vit_Sparta</a> • <a href="https://t.me/Sparta_HQ" target="_blank">@Sparta_HQ</a> • 📧 Nocsus2007@gmail.com</div>
+<div class="lang-switch">
+<button class="lang-btn active" onclick="setLang('ru')" id="btn-ru">RU</button>
+<button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+<button class="lang-btn" onclick="setLang('zh')" id="btn-zh">中文</button>
+</div>
+</div>
+<header>
+<main class="wrap">
+<section class="hero">
+<h1 data-i18n="hero_title">🎁 КАК ПОЛУЧИТЬ ПЛАТНЫЕ PRO-ВЕРСИИ ДЛЯ MT5 БЕСПЛАТНО</h1>
+<div class="hero-box">
+<p data-i18n="how_p1">Оставьте честный отзыв на MQL5 Market (во вкладке Отзывы) на тот продукт, который хотите получить. Хотите несколько инструментов или весь комплект? Оставьте отзывы на все нужные продукты.</p>
+<p data-i18n="how_p2">Откройте реальный торговый счёт у официального партнёра (RoboForex MT5 ProCent / ECN или AMarkets) по прямым партнёрским ссылкам ниже.</p>
+<p data-i18n="how_p3">Отправьте скриншоты ваших отзывов, названия выбранных PRO-советников и номер торгового счёта MT5: 📩 Telegram: @Vit_Sparta • 📧 Email: Nocsus2007@gmail.com</p>
+<p data-i18n="how_p4">Как работает выдача: почта и Telegram проверяются ежедневно. После проверки отзыва(ов) и партнёрской регистрации я вшиваю номер вашего счёта прямо в код советника и сразу отправляю персональный файл .ex5 + готовые сеты (.set) без лимитов.</p>
+<div class="bonus-note" data-i18n="ru_bonus">🇷🇺 Русскоязычным — дополнительные плюшки !!! Оставляйте отзыв на товар на Маркете, регистрируйтесь по ссылке ниже, пишите мне номер счета и скрины отзыва в @Vit_Sparta или Nocsus2007@gmail.com и забирайте.</div>
+</div>
+</section>
+<div class="grid-2">
+<div class="card">
+<div>
+<div class="badge" data-i18n="b1_badge">ПАРТНЁР №1 • ROBOFOREX (PROCENT / ECN)</div>
+<h3>RoboForex (MT5 ProCent / ECN)</h3>
+<p data-i18n="b1_desc">Откройте реальный торговый счёт в RoboForex (MT5 ProCent от $10 или ECN) по прямой партнёрской ссылке. При ручной регистрации укажите Partner Code: yxjw</p>
+<div class="code-box">
+<span data-i18n="code_lbl">Partner Code:</span>
+<strong>yxjw</strong>
+</div>
+</div>
+<div class="btn-row">
+<a href="https://my.roboforex.com/en/?a=yxjw" target="_blank" class="btn btn-primary" data-i18n="open_acc">Открыть счёт ↗</a>
+<button class="btn btn-secondary" onclick="copyCode('yxjw')" data-i18n="copy_btn">Копировать код</button>
+</div>
+</div>
+<div class="card">
+<div>
+<div class="badge" data-i18n="b2_badge">ПАРТНЁР №2 • AMARKETS (STANDARD / ECN)</div>
+<h3>AMarkets</h3>
+<p data-i18n="b2_desc">Откройте реальный торговый счёт в AMarkets (Standard или ECN) по прямой партнёрской ссылке. При ручной регистрации укажите код партнёра: 40GN7K</p>
+<div class="code-box">
+<span data-i18n="code_lbl2">Код партнёра:</span>
+<strong>40GN7K</strong>
+</div>
+</div>
+<div class="btn-row">
+<a id="amarkets-link" href="https://amarkets.org/?g=40GN7K" target="_blank" class="btn btn-primary" data-i18n="open_acc2">Открыть счёт ↗</a>
+<button class="btn btn-secondary" onclick="copyCode('40GN7K')" data-i18n="copy_btn2">Копировать код</button>
+</div>
+</div>
+</div>
+<div class="strategy-box">
+<h3 data-i18n="strat_title">📘 РЕКОМЕНДУЕМАЯ СТРАТЕГИЯ ОТ АВТОРА (старт от $10 на ProCent)</h3>
+<div data-i18n="strat_body">
+<ol>
+<li>Скриптом <a href="https://www.mql5.com/ru/market/product/212299" target="_blank">MultiChart Template Loader</a> (есть в моих продуктах на Маркете) откройте 11 рекомендуемых пар: AUDUSD, EURAUD, USDJPY, EURGBP, GBPAUD, GBPCAD, NZDCHF, NZDJPY, NZDUSD, GBPUSD, GBPJPY и повесьте на них SPARTA RSI+ PRO с настройками по умолчанию (для своего советника берите любые пары).</li>
+<li>На любой отдельный график повесьте панель мониторинга (пока все функции в ней OFF) — она сама выявит прибыльные и убыточные пары.</li>
+<li>На график XAUUSD M5 поставьте Unlocker Turbo PRO (Profit source → Built-in Multi-Thread Gold Turbo Engine, Target pairs → 11 пар выше, InpAutoCloseAlienChart → true, Floating loss threshold → 30.0): при просадке -30 он сам закроет график убыточной пары, поставит лок и выведет её в плюс.</li>
+</ol>
+</div>
+<div class="moses-quote" data-i18n="moses_text">Раз вы читаете эти строки — вы уже стали моими рефералами или обязательно станете в будущем, а я, как апостол Моисей, обязуюсь водить вас по пустыне до победного конца!</div>
 </div>
 
+
+
+<h2 class="section-title" data-i18n="pro_title">⚔️ ДОСТУПНЫЕ ПОЛНЫЕ PRO-ВЕРСИИ (БЕЗ ЛИМИТОВ)</h2>
+<div class="grid-2">
+<div class="card">
+<div>
+<img src="screen1.png" alt="UNLOCKER ALLPAIRS TURBO ENGINE PRO (MT5)" class="shot-img">
+<div class="badge">1️⃣ UNLOCKER TURBO PRO (MT5)</div>
+<h3>UNLOCKER ALLPAIRS TURBO ENGINE PRO (MT5)</h3>
+<div class="card-body-text" data-i18n="p1_html">
+<p>Флагманский мультивалютный разгрузчик просадки (до 16 пар) на базе встроенного 3-поточного Gold Turbo Engine (XAUUSD) или внешнего советника-донора с Live Netting.</p>
+<ul>
+<li><strong>Очередь до 16 пар + защита графиков:</strong> мгновенно ставит замок (Magic 777999) на все просевшие пары и выводит их строго по очереди (#1 → #2 → #3). При InpAutoCloseAlienChart = true сам закрывает график с сеточником, чтобы тот не доливал новые колена.</li>
+<li><strong>3-поточный Turbo-движок на золоте (XAUUSD):</strong> сам увеличивает рабочий лот (InpAutoBoostLot) пропорционально общей просадке счета для быстрого наполнения Банка разблокировки (либо работает от вашего собственного робота-донора).</li>
+<li><strong>Live Netting и Global Zero-Exit:</strong> сжигает самые дальние убыточные колена по 0.01 лота в реальном времени за счет прибыли по золоту, закрывает всю корзину при выходе в общий ноль и сам подчищает за собой остаточные ордера движка (Self-Tail Cleanup).</li>
+<li><strong>Ручное управление хеджем:</strong> встроенные кнопки BUY / SELL и горячие клавиши [B] / [S] на графике.</li>
+</ul>
+</div>
+<div class="btn-row">
+<a id="link-p1" href="https://www.mql5.com/ru/market/product/214618" target="_blank" class="btn btn-secondary" data-i18n="mql_btn1">Страница на MQL5 Market ↗</a>
+</div>
+</div>
+<div class="card">
+<div>
+<img src="screen2.png" alt="SYMBOL EQUITY GUARD PRO (MT5)" class="shot-img">
+<div class="badge">2️⃣ SYMBOL EQUITY GUARD PRO (MT5)</div>
+<h3>SYMBOL EQUITY GUARD PRO (MT5)</h3>
+<div class="card-body-text" data-i18n="p2_html">
+<p>Полноценная консоль риск-менеджмента, живая аналитика в реальном времени и уведомления на телефон для любых советников или ручной торговли.</p>
+<ul>
+<li><strong>Живая таблица по всем парам:</strong> ордера, плавающий P/L (с учетом свопов и комиссий), закрытая прибыль за Вчера / Сегодня / 2 дня / Неделю / Месяц и коэффициент эффективности Eff %. Безопасный старт (все модули OFF после перезапуска).</li>
+<li><strong>4 модуля защиты прямо с кнопок на графике:</strong> Auto-Stop (закрытие убыточной корзины по числу ордеров или $), Auto-Lock (встречный замок Magic 777999 по паре + опция закрытия графика с сеточником), а также Pair % и Total % TP/SL от баланса с живым пересчетом в валюту счета.</li>
+<li><strong>Уведомления в Telegram и Email:</strong> мгновенные алерты при срабатывании защиты и отчеты по расписанию каждые X часов (1..168ч) + кнопка [Send Test Report] и справка [?] на панели.</li>
+</ul>
+</div>
+<div class="btn-row">
+<a id="link-p2" href="https://www.mql5.com/ru/market/product/211248" target="_blank" class="btn btn-secondary" data-i18n="mql_btn2">Страница на MQL5 Market ↗</a>
+</div>
+</div>
+<div class="card">
+<div>
+<img src="screen3.png" alt="SPARTA RSI+ PRO (MT5)" class="shot-img">
+<div class="badge">3️⃣ SPARTA RSI+ PRO (MT5)</div>
+<h3>SPARTA RSI+ PRO (MT5)</h3>
+<div class="card-body-text" data-i18n="p3_html">
+<p>Автономный 3-слойный мультитаймфреймовый сеточный советник RSI с единой целью прибыли по символу.</p>
+<ul>
+<li><strong>3 независимых слоя RSI на одном графике:</strong> одновременно работают три сетки с разными Magic-номерами и таймфреймами — Grid A (M5, Step 150 pts, RSI 30/70), Grid B (M15, Step 200 pts, RSI 30/70) и Grid C (M30, Step 300 pts, RSI 25/75) со своими шагами и фильтрами перекупленности/перепроданности.</li>
+<li><strong>Единая цель закрытия по паре (UseUnifiedSymbolTarget):</strong> советник суммирует прибыль всех трех слоев (с учетом свопов и комиссий) и закрывает всю корзину по символу разом при достижении заданного % от баланса.</li>
+<li><strong>Полная совместимость с экосистемой:</strong> поддерживает блокировки от Risk HQ (HQ_DBLK_ / HQ_WBLK_), идеально работает в связке с Unlocker Turbo PRO (InpAutoCloseAlienChart = true) и оснащен информативной мини-панелью (отключается через ShowMiniPanel = false).</li>
+</ul>
+</div>
+<div class="btn-row">
+<a id="link-p3" href="https://www.mql5.com/ru/market/product/205513" target="_blank" class="btn btn-secondary" data-i18n="mql_btn3">Страница на MQL5 Market ↗</a>
+</div>
+</div>
+<div class="card">
+<div>
+<img src="screen4.png" alt="UNLOCKER ALLPAIRS DONOR & RSI PRO (MT5)" class="shot-img">
+<div class="badge">4️⃣ UNLOCKER DONOR & RSI PRO (MT5)</div>
+<h3>UNLOCKER ALLPAIRS DONOR & RSI PRO (MT5)</h3>
+<div class="card-body-text" data-i18n="p4_html">
+<p>Универсальный мультивалютный хедж-разгрузчик (до 16 пар) на базе вашего собственного прибыльного советника-донора или встроенного движка Wave ATR-RSI.</p>
+<ul>
+<li><strong>Два источника прибыли для Банка разблокировки:</strong> подключите своего собственного прибыльного робота-донора (SOURCE_USER_DONOR по паре и Magic) или используйте встроенный волновой движок Wave ATR-RSI (SOURCE_BUILTIN_RSI) с авто-очисткой остаточных хвостов (Self-Tail Cleanup + Wave Relief).</li>
+<li><strong>Очередь до 16 пар + защита графиков:</strong> мгновенно ставит замок на просевшие пары, защищает графики от конфликта с чужими роботами (InpAutoCloseAlienChart = true) и выводит корзины строго по очереди (#1 → #2 → #3).</li>
+<li><strong>Попарная срезка и Global Zero-Exit:</strong> пошагово срезает по 0.01 лота самого дальнего убыточного ордера за счет Банка, закрывает всю корзину при выходе в общий ноль и включает кнопки ручного хеджирования ([B] / [S]) и справку [?] на 3 языках (EN / RU / ZH).</li>
+</ul>
+</div>
+<div class="btn-row">
+<a id="link-p4" href="https://www.mql5.com/ru/market/product/214610" target="_blank" class="btn btn-secondary" data-i18n="mql_btn4">Страница на MQL5 Market ↗</a>
+</div>
+</div>
+</div>
+</main>
+<div id="toast" class="toast">Скопировано!</div>
+
+
 <script>
-  function setLang(lang) {
-    document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('visible'));
-    document.querySelector('[data-lang="' + lang + '"]').classList.add('visible');
-    document.querySelectorAll('.lang-btns button').forEach(btn => btn.classList.remove('active'));
-    document.getElementById('btn-' + lang).classList.add('active');
-  }
+const i18n = {
+ru: {
+hero_title: "🎁 КАК ПОЛУЧИТЬ ПЛАТНЫЕ PRO-ВЕРСИИ ДЛЯ MT5 БЕСПЛАТНО",
+how_p1: "Оставьте честный отзыв на MQL5 Market (во вкладке Отзывы) на тот продукт, который хотите получить. Хотите несколько инструментов или весь комплект? Оставьте отзывы на все нужные продукты.",
+how_p2: "Откройте реальный торговый счёт у официального партнёра (RoboForex MT5 ProCent / ECN или AMarkets) по прямым партнёрским ссылкам ниже.",
+how_p3: "Отправьте скриншоты ваших отзывов, названия выбранных PRO-советников и номер торгового счёта MT5: 📩 Telegram: @Vit_Sparta • 📧 Email: Nocsus2007@gmail.com",
+how_p4: "Как работает выдача: почта и Telegram проверяются ежедневно. После проверки отзыва(ов) и партнёрской регистрации я вшиваю номер вашего счёта прямо в код советника и сразу отправляю персональный файл .ex5 + готовые сеты (.set) без лимитов.",
+ru_bonus: "🇷🇺 Русскоязычным — дополнительные плюшки !!! Оставляйте отзыв на товар на Маркете, регистрируйтесь по ссылке ниже, пишите мне номер счета и скрины отзыва в @Vit_Sparta или Nocsus2007@gmail.com и забирайте.",
+b1_badge: "ПАРТНЁР №1 • ROBOFOREX (PROCENT / ECN)",
+b1_desc: "Откройте реальный торговый счёт в RoboForex (MT5 ProCent от $10 или ECN) по прямой партнёрской ссылке. При ручной регистрации укажите Partner Code: yxjw",
+b2_badge: "ПАРТНЁР №2 • AMARKETS (STANDARD / ECN)",
+b2_desc: "Откройте реальный торговый счёт в AMarkets (Standard или ECN) по прямой партнёрской ссылке. При ручной регистрации укажите код партнёра: 40GN7K",
+code_lbl: "Partner Code:",
+code_lbl2: "Код партнёра:",
+open_acc: "Открыть счёт ↗",
+open_acc2: "Открыть счёт ↗",
+copy_btn: "Копировать код",
+copy_btn2: "Копировать код",
+strat_title: "📘 РЕКОМЕНДУЕМАЯ СТРАТЕГИЯ ОТ АВТОРА (старт от $10 на ProCent)",
+strat_body: "<ol><li>Скриптом <a href='https://www.mql5.com/ru/market/product/212299' target='blank'>MultiChart Template Loader</a> (есть в моих продуктах на Маркете) откройте 11 рекомендуемых пар: AUDUSD, EURAUD, USDJPY, EURGBP, GBPAUD, GBPCAD, NZDCHF, NZDJPY, NZDUSD, GBPUSD, GBPJPY и повесьте на них SPARTA RSI+ PRO с настройками по умолчанию (для своего советника берите любые пары).</li><li>На любой отдельный график повесьте панель мониторинга (пока все функции в ней OFF) — она сама выявит прибыльные и убыточные пары.</li><li>На график XAUUSD M5 поставьте Unlocker Turbo PRO (Profit source → Built-in Multi-Thread Gold Turbo Engine, Target pairs → 11 пар выше, InpAutoCloseAlienChart → true, Floating loss threshold → 30.0): при просадке -30 он сам закроет график убыточной пары, поставит лок и выведет её в плюс.</li></ol>",
+moses_text: "Раз вы читаете эти строки — вы уже стали моими рефералами или обязательно станете в будущем, а я, как апостол Моисей, обязуюсь водить вас по пустыне до победного конца!",
+pro_title: "⚔️ ДОСТУПНЫЕ ПОЛНЫЕ PRO-ВЕРСИИ (БЕЗ ЛИМИТОВ)",
+p1_html: "<p>Флагманский мультивалютный разгрузчик просадки (до 16 пар) на базе встроенного 3-поточного Gold Turbo Engine (XAUUSD) или внешнего советника-донора с Live Netting.</p><ul><li><strong>Очередь до 16 пар + защита графиков:</strong> мгновенно ставит замок (Magic 777999) на все просевшие пары и выводит их строго по очереди (#1 → #2 → #3). При InpAutoCloseAlienChart = true сам закрывает график с сеточником, чтобы тот не доливал новые колена.</li><li><strong>3-поточный Turbo-движок на золоте (XAUUSD):</strong> сам увеличивает рабочий лот (InpAutoBoostLot) пропорционально общей просадке счета для быстрого наполнения Банка разблокировки (либо работает от вашего собственного робота-донора).</li><li><strong>Live Netting и Global Zero-Exit:</strong> сжигает самые дальние убыточные колена по 0.01 лота в реальном времени за счет прибыли по золоту, закрывает всю корзину при выходе в общий ноль и сам подчищает за собой остаточные ордера движка (Self-Tail Cleanup).</li><li><strong>Ручное управление хеджем:</strong> встроенные кнопки BUY / SELL и горячие клавиши [B] / [S] на графике.</li></ul>",
+p2_html: "<p>Полноценная консоль риск-менеджмента, живая аналитика в реальном времени и уведомления на телефон для любых советников или ручной торговли.</p><ul><li><strong>Живая таблица по всем парам:</strong> ордера, плавающий P/L (с учетом свопов и комиссий), закрытая прибыль за Вчера / Сегодня / 2 дня / Неделю / Месяц и коэффициент эффективности Eff %. Безопасный старт (все модули OFF после перезапуска).</li><li><strong>4 модуля защиты прямо с кнопок на графике:</strong> Auto-Stop (закрытие убыточной корзины по числу ордеров или $), Auto-Lock (встречный замок Magic 777999 по паре + опция закрытия графика с сеточником), а также Pair % и Total % TP/SL от баланса с живым пересчетом в валюту счета.</li><li><strong>Уведомления в Telegram и Email:</strong> мгновенные алерты при срабатывании защиты и отчеты по расписанию каждые X часов (1..168ч) + кнопка [Send Test Report] и справка [?] на панели.</li></ul>",
+p3_html: "<p>Автономный 3-слойный мультитаймфреймовый сеточный советник RSI с единой целью прибыли по символу.</p><ul><li><strong>3 независимых слоя RSI на одном графике:</strong> одновременно работают три сетки с разными Magic-номерами и таймфреймами — Grid A (M5, Step 150 pts, RSI 30/70), Grid B (M15, Step 200 pts, RSI 30/70) и Grid C (M30, Step 300 pts, RSI 25/75) со своими шагами и фильтрами перекупленности/перепроданности.</li><li><strong>Единая цель закрытия по паре (UseUnifiedSymbolTarget):</strong> советник суммирует прибыль всех трех слоев (с учетом свопов и комиссий) и закрывает всю корзину по символу разом при достижении заданного % от баланса.</li><li><strong>Полная совместимость с экосистемой:</strong> поддерживает блокировки от Risk HQ (HQ_DBLK / HQ_WBLK_), идеально работает в связке с Unlocker Turbo PRO (InpAutoCloseAlienChart = true) и оснащен информативной мини-панелью (отключается через ShowMiniPanel = false).</li></ul>",
+p4_html: "<p>Универсальный мультивалютный хедж-разгрузчик (до 16 пар) на базе вашего собственного прибыльного советника-донора или встроенного движка Wave ATR-RSI.</p><ul><li><strong>Два источника прибыли для Банка разблокировки:</strong> подключите своего собственного прибыльного робота-донора (SOURCE_USER_DONOR по паре и Magic) или используйте встроенный волновой движок Wave ATR-RSI (SOURCE_BUILTIN_RSI) с авто-очисткой остаточных хвостов (Self-Tail Cleanup + Wave Relief).</li><li><strong>Очередь до 16 пар + защита графиков:</strong> мгновенно ставит замок на просевшие пары, защищает графики от конфликта с чужими роботами (InpAutoCloseAlienChart = true) и выводит корзины строго по очереди (#1 → #2 → #3).</li><li><strong>Попарная срезка и Global Zero-Exit:</strong> пошагово срезает по 0.01 лота самого дальнего убыточного ордера за счет Банка, закрывает всю корзину при выходе в общий ноль и включает кнопки ручного хеджирования ([B] / [S]) и справку [?] на 3 языках (EN / RU / ZH).</li></ul>",
+mql_btn1: "Страница на MQL5 Market ↗",
+mql_btn2: "Страница на MQL5 Market ↗",
+mql_btn3: "Страница на MQL5 Market ↗",
+mql_btn4: "Страница на MQL5 Market ↗",
+copied: "Код партнёра скопирован!",
+amarkets_url: "https://amarkets.org/?g=40GN7K"
+},
+en: {
+hero_title: "🎁 HOW TO GET PAID MT5 PRO VERSIONS FOR FREE",
+how_p1: "Leave an honest review on MQL5 Market (in the Reviews tab) for the product you want to get. Want several tools or the entire suite? Leave reviews on all desired products.",
+how_p2: "Open a live trading account at an official partner broker (RoboForex MT5 ProCent / ECN or AMarkets) via our direct partner links below.",
+how_p3: "Send screenshots of your reviews, the names of your chosen PRO EAs, and your MT5 Account Number: 📩 Telegram: @Vit_Sparta • 📧 Email: Nocsus2007@gmail.com",
+how_p4: "How delivery works: Email and Telegram are checked daily. Once I verify your review(s) and partner registration, I compile your account number directly into the EA code and immediately send your personal .ex5 file + .set presets (no limits).",
+ru_bonus: "🇷🇺 Russian speakers — extra bonuses! Leave a review on MQL5 Market, register via the link below, send your account number and review screenshots to @Vit_Sparta or Nocsus2007@gmail.com and claim your PRO files.",
+b1_badge: "PARTNER #1 • ROBOFOREX (PROCENT / ECN)",
+b1_desc: "Open a live trading account at RoboForex (MT5 ProCent from $10 or ECN) via our direct partner link. If registering manually, enter Partner Code: yxjw",
+b2_badge: "PARTNER #2 • AMARKETS (STANDARD / ECN)",
+b2_desc: "Open a live trading account at AMarkets (Standard or ECN) via our direct partner link. If registering manually, enter Partner Code: 40GN7K",
+code_lbl: "Partner Code:",
+code_lbl2: "Partner Code:",
+open_acc: "Open Account ↗",
+open_acc2: "Open Account ↗",
+copy_btn: "Copy Code",
+copy_btn2: "Copy Code",
+strat_title: "📘 RECOMMENDED STRATEGY FROM THE AUTHOR (START FROM $10)",
+strat_body: "<ol><li><strong>Charts & SPARTA EA:</strong> Use my free <a href='https://www.mql5.com/en/market/product/212299' target='blank'>MultiChart Template Loader</a> script (available in my Market products) to open these 11 charts: AUDUSD, EURAUD, USDJPY, EURGBP, GBPAUD, GBPCAD, NZDCHF, NZDJPY, NZDUSD, GBPUSD, GBPJPY. Attach SPARTA RSI+ PRO with default settings (if you use your own EA, pick any pairs you want).</li><li><strong>Monitoring Panel:</strong> Attach the panel to any separate chart. Turn all auto-functions OFF for now — use it to track profitable pairs; the panel will automatically highlight losing ones.</li><li><strong>Unlocker Turbo PRO Setup (on XAUUSD M5 chart):</strong> Open Inputs (F7) and set: Profit source → Built-in Multi-Thread Gold Turbo Engine (XAUUSD), Target pairs → the 11 pairs above, InpAutoCloseAlienChart → true, Floating loss threshold → 30.0 (or your own threshold), Emergency total floating loss stop → 0.0.</li></ol>",
+moses_text: "Since you're reading these lines, you've either already become my referral or definitely will in the future — and like Moses, I promise to lead you through the market desert all the way to victory!",
+pro_title: "⚔️ AVAILABLE FULL PRO VERSIONS (NO LIMITS)",
+p1_html: "<p>Flagship multi-currency drawdown recovery panel (up to 16 pairs) powered by an auto-scaling Gold Turbo Core.</p><ul><li><strong>Multi-Currency Queue & Chart Conflict Guard (Up to 16 Pairs):</strong> Monitors up to 16 target pairs simultaneously. As soon as a pair hits your drawdown threshold (InpAutoLockTriggerLoss), it locks the grid with an equal counter-order (Magic 777999) and queues pairs one by one (#1 → #2 → #3). Automatically closes conflicting grid charts when InpAutoCloseAlienChart = true.</li><li><strong>Built-in 3-Thread Gold (XAUUSD) Turbo Core (or Your Donor EA):</strong> Automatically boosts the starting Gold lot proportionally to your total account drawdown (InpAutoBoostLot) to accelerate recovery, or switch to User Donor EA mode.</li><li><strong>Live Netting, Paired Trimming & Global Zero-Exit:</strong> Uses floating Gold profits in real time to shave off the deepest losing Buy/Sell slices (0.01 lot at a time), closes the entire pair basket at net breakeven/profit, cleans up remaining engine orders (Self-Tail Cleanup), and includes BUY / SELL buttons + [B] / [S] hotkeys.</li></ul>",
+p2_html: "<p>Full risk management console, real-time analytics & phone alerts for any EA or manual trading.</p><ul><li><strong>Live Multi-Pair Analytics Table:</strong> Tracks every active symbol in real time: Open Orders, Floating P/L (incl. swap & commission), Yesterday, Today, 2-Day, Week, Month net profit, and Efficiency Ratio (Eff %). Safe default start (all switches start OFF).</li><li><strong>Four Independent Protection Layers (On-Chart Controls):</strong> Auto-Stop (Row 1), Auto-Lock Hedge Magic 777999 with optional chart auto-close (Row 2), Pair % TP/SL with live currency equivalent (Row 3), and Total Account % TP/SL (Row 4).</li><li><strong>Instant Alerts & Scheduled Reports:</strong> Sends instant notifications to Telegram and Email on risk events plus Scheduled Reports every X hours (1..168h), [Send Test Report], and [?] setup guide right on the panel.</li></ul>",
+p3_html: "<p>3-Layer Autonomous Multi-Timeframe RSI Grid EA with Unified Symbol Profit Targets.</p><ul><li><strong>Three Independent RSI Engines Working Together:</strong> Runs 3 simultaneous grid layers on a single chart with separate Magic Numbers and timeframes — Grid A (M5, Step 150 pts, RSI 30/70), Grid B (M15, Step 200 pts, RSI 30/70), and Grid C (M30, Step 300 pts, RSI 25/75).</li><li><strong>Unified Symbol Profit Target (UseUnifiedSymbolTarget):</strong> Calculates the combined net profit (including swap & commission) across all active M5 + M15 + M30 baskets on the symbol and closes the entire pair together at the unified % balance target.</li><li><strong>Built-in Ecosystem Synchronization:</strong> Reads daily and weekly block signals (HQ_DBLK / HQ_WBLK_) from SPARTA Risk HQ, pairs seamlessly with Unlocker Turbo PRO (InpAutoCloseAlienChart = true), and features a clean on-chart mini-panel (ShowMiniPanel).</li></ul>",
+p4_html: "<p>Universal multi-currency hedge unlocker (up to 16 pairs) powered by your own profitable Donor EA or the built-in Wave ATR-RSI Engine.</p><ul><li><strong>Two Flexible Profit Sources to Fund Your Unlock Bank:</strong> Connect any profitable robot you already run (SOURCE_USER_DONOR by symbol, Magic & % share) or use the built-in Wave ATR-RSI Engine (SOURCE_BUILTIN_RSI) with Self-Tail Cleanup and Wave Relief.</li><li><strong>Multi-Currency Queue & Chart Conflict Guard (Up to 16 Pairs):</strong> Monitors up to 16 pairs, locks any pair that hits InpAutoLockTriggerLoss, detects/closes conflicting charts (InpAutoCloseAlienChart = true), and unlocks pairs in strict queue order (#1 → #2 → #3).</li><li><strong>Paired Slice Trimming, Global Zero-Exit & Manual Controls:</strong> Shaves 0.01 lot slices from the deepest losing leg using Unlock Bank profits, closes the entire pair basket at net breakeven/profit, and includes BUY / SELL buttons, [B] / [S] hotkeys, and [?] multi-language setup guide (EN / RU / ZH).</li></ul>",
+mql_btn1: "View on MQL5 Market ↗",
+mql_btn2: "View on MQL5 Market ↗",
+mql_btn3: "View on MQL5 Market ↗",
+mql_btn4: "View on MQL5 Market ↗",
+copied: "Partner code copied!",
+amarkets_url: "https://amarkets.com/?g=40GN7K"
+},
+
+
+zh: {
+hero_title: "🎁 如何免费获取 MT5 付费版 PRO 专业工具",
+how_p1: "在 MQL5 市场（评价选项卡）为您想要获取的产品留下真实评价。想要多款工具或全套产品？只需对所有需要的产品留下评价即可。",
+how_p2: "通过下方官方合作经纪商（RoboForex MT5 ProCent / ECN 或 AMarkets）的专属合作伙伴链接开设真实交易账户。",
+how_p3: "将您的评价截图、所选 PRO EA 名称以及您的 MT5 交易账号发送至：📩 Telegram: @Vit_Sparta • 📧 邮箱 (无需 VPN): Nocsus2007@gmail.com",
+how_p4: "发放方式：每天都会查看邮箱和 Telegram。核实您的评价和合作伙伴注册后，我会将您的交易账号直接编译进 EA 代码中，并立即向您发送专属的 .ex5 文件 + 预设参数 (.set)（无任何限制）。",
+ru_bonus: "🇷🇺 欢迎全球交易者参与！在 MQL5 市场留下评价，通过下方链接注册开户，将您的账号和评价截图发送至 @Vit_Sparta 或 Nocsus2007@gmail.com 即可免费领取全套 PRO 版。",
+b1_badge: "合作伙伴 #1 • ROBOFOREX (PROCENT / ECN)",
+b1_desc: "通过专属合作伙伴链接开设 RoboForex 真实账户（MT5 ProCent 美分账户 $10 起投，或 ECN 账户）。如手动注册，请填写合作伙伴代码 (Partner Code): yxjw",
+b2_badge: "合作伙伴 #2 • AMARKETS (STANDARD / ECN)",
+b2_desc: "通过专属合作伙伴链接开设 AMarkets 真实账户（Standard 或 ECN 账户）。如手动注册，请填写合作伙伴代码: 40GN7K",
+code_lbl: "合作伙伴代码：",
+code_lbl2: "合作伙伴代码：",
+open_acc: "立即开户 ↗",
+open_acc2: "立即开户 ↗",
+copy_btn: "复制代码",
+copy_btn2: "复制代码",
+strat_title: "📘 作者推荐实战策略（ProCent 账户 $10 即可起步）",
+strat_body: "<ol><li><strong>图表与 SPARTA EA：</strong> 使用我的免费脚本 <a href='https://www.mql5.com/zh/market/product/212299' target='_blank'>MultiChart Template Loader</a>（可在我的 MQL5 市场主页下载）一键打开以下 11 个推荐货币对：AUDUSD, EURAUD, USDJPY, EURGBP, GBPAUD, GBPCAD, NZDCHF, NZDJPY, NZDUSD, GBPUSD, GBPJPY，加载默认参数的 SPARTA RSI+ PRO（如使用您自己的 EA，可任选货币对）。</li><li><strong>风控监控面板：</strong> 在任意单独图表加载监控面板（暂时将所有自动功能设为 OFF），用于实时追踪盈利品种并自动标记亏损品种。</li><li><strong>Unlocker Turbo PRO 设置（挂载于 XAUUSD M5 图表）：</strong> 打开参数 (F7) 确认：Profit source → Built-in Multi-Thread Gold Turbo Engine (XAUUSD)，Target pairs → 上述 11 个品种，InpAutoCloseAlienChart → true，Floating loss threshold → 30.0（如 -30 不适合您可自行调整），Emergency total floating loss stop → 0.0。当某品种浮亏达到 -30 时，它会自动关闭该亏损图表、开立对冲锁仓并将其解锁至盈利。</li></ol>",
+moses_text: "既然您正在阅读这些文字——说明您已经成为我的推荐客户，或者未来一定会成为我的伙伴；而我就像使徒摩西一样，承诺带领大家穿越市场的荒漠，一路走向最终的胜利！",
+
+
+pro_title: "⚔️ 可免费领取的完整 PRO 专业版（无任何限制）",
+p1_html: "<p>旗舰级多货币对浮亏解锁面板（最多支持 16 个品种），搭载自动缩放手数的黄金涡轮核心 (Gold Turbo Core)。</p><ul><li><strong>多货币对队列与图表冲突保护（最多 16 个品种）：</strong> 同时监控多达 16 个目标货币对。一旦某个品种触及浮亏阈值 (InpAutoLockTriggerLoss)，立即开立等量反向单锁仓 (Magic 777999) 并按顺序逐一解锁 (#1 → #2 → #3)。当 InpAutoCloseAlienChart = true 时自动关闭冲突网格图表，防止继续加仓。</li><li><strong>内置 3 线程黄金 (XAUUSD) 涡轮核心（或接入自有盈利 EA）：</strong> 根据账户总浮亏自动按比例增加黄金起始手数 (InpAutoBoostLot) 以加速解锁，也可切换至自有盈利 EA 捐助模式。</li><li><strong>实时净额冲销、全局零损离场与尾单清理：</strong> 利用黄金浮动盈利实时逐笔削减最深亏损单（每次 0.01 手），资金池与品种浮盈亏达到净保本/盈利时一键全平，自动清理引擎残余尾单 (Self-Tail Cleanup)，内置 BUY / SELL 按钮及 [B] / [S] 快捷键。</li></ul>",
+p2_html: "<p>全功能风险管理控制台、实时多品种分析表及消息推送工具，适用于任何 EA 或手动交易。</p><ul><li><strong>实时多品种统计分析表：</strong> 实时追踪所有活跃品种：持仓订单数、浮动盈亏（含隔夜利息和手续费）、昨日、今日、两日、本周、本月净利润及效率比 (Eff %)。默认安全启动（终端重启后所有自动开关均为 OFF）。</li><li><strong>四层独立图表风控保护：</strong> Auto-Stop 单品种止损（第 1 行）、Auto-Lock 反向对冲锁仓 Magic 777999 及可选自动关闭网格图表（第 2 行）、单品种 % 止盈止损并实时换算账户货币金额（第 3 行）、全账户总净值 % 止盈止损（第 4 行）。</li><li><strong>即时风险警报与定时报告：</strong> 触发风控时立即发送邮件（支持 QQ / 163 / Gmail，无需 VPN）或 Telegram 通知，支持每隔 X 小时（1..168 小时）定时发送报告，面板自带 [Send Test Report] 测试按钮及 [?] 配置教程。</li></ul>",
+p3_html: "<p>三层独立多周期 RSI 网格交易 EA，支持按货币对统一余额百分比止盈目标。</p><ul><li><strong>三套独立 RSI 引擎协同运行：</strong> 在同一张图表上同时运行 3 层独立 Magic 编号与周期的网格——Grid A（M5，步长 150 点，RSI 30/70）、Grid B（M15，步长 200 点，RSI 30/70）与 Grid C（M30，步长 300 点，RSI 25/75），支持独立参数配置或单独开关。</li><li><strong>单品种统一止盈目标 (UseUnifiedSymbolTarget)：</strong> 自动汇总该品种下 M5 + M15 + M30 所有持仓的净盈利（含隔夜利息与手续费），达到设定的账户余额百分比目标即一键全平。</li><li><strong>内置生态系统同步：</strong> 自动读取 SPARTA Risk HQ 的日/周屏蔽信号 (HQ_DBLK_ / HQ_WBLK_)，与 Unlocker Turbo PRO (InpAutoCloseAlienChart = true) 无缝配合，配备简洁图表信息面板 (ShowMiniPanel)。</li></ul>",
+p4_html: "<p>通用多货币对锁仓解锁面板（最多支持 16 个品种），可使用您自己的盈利 EA 或内置 Wave ATR-RSI 引擎提供资金支持。</p><ul><li><strong>双盈利来源充实解锁资金池：</strong> 可接入账户上任意盈利 EA（SOURCE_USER_DONOR，按品种、Magic 及分成比例），或直接使用内置波动自适应 ATR-RSI 引擎（SOURCE_BUILTIN_RSI），具备尾单自动清理与波段减负功能。</li><li><strong>多货币对队列与图表冲突保护（最多 16 个品种）：</strong> 实时监控最多 16 个品种，触及 InpAutoLockTriggerLoss 立即锁仓，自动检测并关闭冲突图表 (InpAutoCloseAlienChart = true)，严格按队列顺序 (#1 → #2 → #3) 逐一解锁。</li><li><strong>逐层削减、全局零损离场与手动控制：</strong> 利用资金池利润每次削减 0.01 手最深亏损单，达到整体保本/盈利时一键全平，内置 BUY / SELL 按钮、[B] / [S] 快捷键及中/英/俄三语使用说明 [?]。</li></ul>",
+mql_btn1: "前往 MQL5 市场 ↗",
+mql_btn2: "前往 MQL5 市场 ↗",
+mql_btn3: "前往 MQL5 市场 ↗",
+mql_btn4: "前往 MQL5 市场 ↗",
+copied: "合作伙伴代码已复制！",
+amarkets_url: "https://amarkets.com/?g=40GN7K"
+}
+};
+const productIds = {
+'link-p1': '214618',
+'link-p2': '211248',
+'link-p3': '205513',
+'link-p4': '214610'
+};
+let currentLang = 'ru';
+function setLang(lang) {
+currentLang = lang;
+document.documentElement.lang = lang;
+document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+document.getElementById('btn-' + lang).classList.add('active');
+document.querySelectorAll('[data-i18n]').forEach(el => {
+const key = el.getAttribute('data-i18n');
+if (!i18n[lang][key]) return;
+if (key.endsWith('_html') || key === 'strat_body') {
+el.innerHTML = i18n[lang][key];
+} else {
+el.textContent = i18n[lang][key];
+}
+});
+document.getElementById('amarkets-link').href = i18n[lang].amarkets_url;
+Object.keys(productIds).forEach(id => {
+const el = document.getElementById(id);
+if (el) {
+el.href = 'https://www.mql5.com/' + lang + '/market/product/' + productIds[id];
+}
+});
+}
+function copyCode(code) {
+navigator.clipboard.writeText(code);
+const t = document.getElementById('toast');
+t.textContent = i18n[currentLang].copied;
+t.style.display = 'block';
+setTimeout(() => { t.style.display = 'none'; }, 2200);
+}
 </script>
 </body>
 </html>
