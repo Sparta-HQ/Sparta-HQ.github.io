@@ -104,6 +104,51 @@ border-radius: 8px; font-size: 14.5px; color: #fff; font-weight: 500;
 position: fixed; bottom: 20px; right: 20px; background: var(--gold); color: #0b0e14;
 padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; display: none; z-index: 99;
 }
+
+
+.ny-gift-box {
+position: relative;
+overflow: hidden;
+background: linear-gradient(135deg, rgba(245, 184, 46, 0.14) 0%, rgba(19, 24, 34, 0.98) 100%);
+border: 2px solid var(--gold);
+border-radius: 12px;
+padding: 22px 24px;
+margin-bottom: 24px;
+box-shadow: 0 0 24px rgba(245, 184, 46, 0.12);
+}
+#ny-fireworks {
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none;
+z-index: 1;
+}
+.ny-gift-content {
+position: relative;
+z-index: 2;
+}
+.ny-gift-title {
+font-size: 20px;
+font-weight: 700;
+color: var(--gold);
+margin-bottom: 10px;
+letter-spacing: 0.3px;
+}
+.ny-gift-box p { color: var(--text); font-size: 14.5px; margin-bottom: 10px; }
+.ny-gift-box ul, .ny-gift-box ol { margin: 8px 0 12px 20px; }
+.ny-gift-box li { color: var(--text); font-size: 14px; margin-bottom: 6px; }
+.ny-flagship-note {
+margin-top: 12px;
+padding: 10px 14px;
+background: rgba(11, 14, 20, 0.75);
+border: 1px dashed var(--gold);
+border-radius: 8px;
+color: #fff;
+font-size: 13.5px;
+}
+
+
+
 </style>
 </head>
 </body>
@@ -119,6 +164,35 @@ padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; displ
 </div>
 <header>
 <main class="wrap">
+
+
+
+<section class="hero" style="padding-bottom: 0;">
+<div class="ny-gift-box">
+<canvas id="ny-fireworks"></canvas>
+<div class="ny-gift-content">
+<div class="ny-gift-title" data-i18n="ny_title">🎄 НОВОГОДНИЙ ПОДАРОК ДО 14 ЯНВАРЯ!</div>
+<div data-i18n="ny_body_html">
+<p>В честь новогодних праздников мы открываем свободный доступ к двум нашим супер популярным и востребованным PRO-продуктам <strong>БЕЗ ОБЯЗАТЕЛЬНОЙ РЕГИСТРАЦИИ У БРОКЕРА:</strong></p>
+<ul>
+<li>⚔️ <strong>SYMBOL EQUITY GUARD PRO</strong> — полная консоль риск-менеджмента с авто-локом, % TP/SL и отчётами в Telegram.</li>
+<li>⚔️ <strong>UNLOCKER ALLPAIRS DONOR &amp; RSI PRO</strong> — мультивалютный разгрузчик просадки (до 16 пар) на базе вашего донора или волнового RSI.</li>
+</ul>
+<p><strong>Как забрать подарок за 2 минуты:</strong></p>
+<ol>
+<li>Оставьте честный отзыв на MQL5 Market (вкладка <strong>«Отзывы»</strong>) на любой наш продукт в Маркете.</li>
+<li>Пришлите скриншот отзыва, название выбранной PRO-версии и <strong>номер вашего счёта MT5 У ЛЮБОГО БРОКЕРА</strong> в Telegram (<strong>@Vit_Sparta</strong>) или на Email (<strong>Nocsus2007@gmail.com</strong>).</li>
+<li>Получите персональный безлимитный файл <strong>.ex5</strong> (с привязкой к вашему счёту) и готовые <strong>.set</strong>-файлы!</li>
+</ol>
+<div class="ny-flagship-note">🔥 Хотите забрать флагманский <strong>Unlocker Turbo PRO</strong> (на золоте) или сразу весь комплект из 4 коммерческих роботов? Просто откройте счёт у любого из официальных партнёров ниже!</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+
 <section class="hero">
 <h1 data-i18n="hero_title">🎁 КАК ПОЛУЧИТЬ ПЛАТНЫЕ PRO-ВЕРСИИ ДЛЯ MT5 БЕСПЛАТНО</h1>
 <div class="hero-box">
@@ -254,6 +328,11 @@ padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; displ
 <script>
 const i18n = {
 ru: {
+ny_title: "🎄 НОВОГОДНИЙ ПОДАРОК ДО 14 ЯНВАРЯ!",
+ny_body_html: "<p>В честь новогодних праздников мы открываем свободный доступ к двум нашим супер популярным и востребованным PRO-продуктам <strong>БЕЗ ОБЯЗАТЕЛЬНОЙ РЕГИСТРАЦИИ У БРОКЕРА:</strong></p><ul><li>⚔️ <strong>SYMBOL EQUITY GUARD PRO</strong> — полная консоль риск-менеджмента с авто-локом, % TP/SL и отчётами в Telegram.</li><li>⚔️ <strong>UNLOCKER ALLPAIRS DONOR & RSI PRO</strong> — мультивалютный разгрузчик просадки (до 16 пар) на базе вашего донора или волнового RSI.</li></ul><p><strong>Как забрать подарок за 2 минуты:</strong></p><ol><li>Оставьте честный отзыв на MQL5 Market (вкладка <strong>«Отзывы»</strong>) на любой наш продукт в Маркете.</li><li>Пришлите скриншот отзыва, название выбранной PRO-версии и <strong>номер вашего счёта MT5 У ЛЮБОГО БРОКЕРА</strong> в Telegram (<strong>@Vit_Sparta</strong>) или на Email (<strong>Nocsus2007@gmail.com</strong>).</li><li>Получите персональный безлимитный файл <strong>.ex5</strong> (с привязкой к вашему счёту) и готовые <strong>.set</strong>-файлы!</li></ol><div class='ny-flagship-note'>🔥 Хотите забрать флагманский <strong>Unlocker Turbo PRO</strong> (на золоте) или сразу весь комплект из 4 коммерческих роботов? Просто откройте счёт у любого из официальных партнёров ниже!</div>",
+
+
+
 hero_title: "🎁 КАК ПОЛУЧИТЬ ПЛАТНЫЕ PRO-ВЕРСИИ ДЛЯ MT5 БЕСПЛАТНО",
 how_p1: "Оставьте честный отзыв на MQL5 Market (во вкладке Отзывы) на тот продукт, который хотите получить. Хотите несколько инструментов или весь комплект? Оставьте отзывы на все нужные продукты.",
 how_p2: "Откройте реальный торговый счёт у официального партнёра (RoboForex MT5 ProCent / ECN или AMarkets) по прямым партнёрским ссылкам ниже.",
@@ -286,6 +365,13 @@ copied: "Код партнёра скопирован!",
 amarkets_url: "https://amarkets.org/?g=40GN7K"
 },
 en: {
+
+
+ny_title: "🎄 NEW YEAR GIFT UNTIL JANUARY 14!",
+ny_body_html: "<p>To celebrate the New Year holidays, we are opening free access to two of our super popular and in-demand PRO products <strong>WITHOUT MANDATORY BROKER REGISTRATION:</strong></p><ul><li>⚔️ <strong>SYMBOL EQUITY GUARD PRO</strong> — full risk-management console with auto-lock, % TP/SL, and Telegram reports.</li><li>⚔️ <strong>UNLOCKER ALLPAIRS DONOR & RSI PRO</strong> — multi-currency drawdown recovery tool (up to 16 pairs) powered by your donor EA or wave RSI.</li></ul><p><strong>How to claim your gift in 2 minutes:</strong></p><ol><li>Leave an honest review on MQL5 Market (under the <strong>Reviews</strong> tab) for any of our products in the Market.</li><li>Send a screenshot of your review, the chosen PRO version name, and <strong>your MT5 account number AT ANY BROKER</strong> via Telegram (<strong>@Vit_Sparta</strong>) or Email (<strong>Nocsus2007@gmail.com</strong>).</li><li>Receive your personal unlimited <strong>.ex5</strong> file (locked to your account) and ready-to-use <strong>.set</strong> presets!</li></ol><div class='ny-flagship-note'>🔥 Want to grab our flagship <strong>Unlocker Turbo PRO</strong> (Gold) or the entire bundle of 4 commercial EAs? Simply open an account with any official partner below!</div>",
+
+
+
 hero_title: "🎁 HOW TO GET PAID MT5 PRO VERSIONS FOR FREE",
 how_p1: "Leave an honest review on MQL5 Market (in the Reviews tab) for the product you want to get. Want several tools or the entire suite? Leave reviews on all desired products.",
 how_p2: "Open a live trading account at an official partner broker (RoboForex MT5 ProCent / ECN or AMarkets) via our direct partner links below.",
@@ -320,6 +406,12 @@ amarkets_url: "https://amarkets.com/?g=40GN7K"
 
 
 zh: {
+
+
+ny_title: "🎄 新年好礼放送，截止至 1 月 14 日！",
+ny_body_html: "<p>值此新年佳节之际，我们免费开放两款超受欢迎且广受好评的 PRO 专业版产品，<strong>无需强制注册指定经纪商：</strong></p><ul><li>⚔️ <strong>SYMBOL EQUITY GUARD PRO</strong> — 具备自动锁仓、百分比止盈止损及 Telegram 报告功能的全能风控控制台。</li><li>⚔️ <strong>UNLOCKER ALLPAIRS DONOR & RSI PRO</strong> — 基于外部主策略或波段 RSI 的多货币浮亏解套工具（支持多达 16 个货币对）。</li></ul><p><strong>只需 2 分钟即可领取新年礼物：</strong></p><ol><li>在 MQL5 市场为我们任意一款产品留下真实评价（在产品页面的 <strong>“评论 / Reviews”</strong> 选项卡中）。</li><li>将评价截图、所选 PRO 版本名称以及 <strong>任意经纪商的 MT5 账号</strong> 发送至 Telegram (<strong>@Vit_Sparta</strong>) 或邮箱 (<strong>Nocsus2007@gmail.com</strong>)。</li><li>即可免费获取绑定您账号的永久版 <strong>.ex5</strong> 文件及现成的 <strong>.set</strong> 参数预设！</li></ol><div class='ny-flagship-note'>🔥 想要获取旗舰版 <strong>Unlocker Turbo PRO</strong>（黄金专版）或全套 4 款商业级 EA？只需在下方任意官方合作经纪商处开户即可！</div>",
+
+
 hero_title: "🎁 如何免费获取 MT5 付费版 PRO 专业工具",
 how_p1: "在 MQL5 市场（评价选项卡）为您想要获取的产品留下真实评价。想要多款工具或全套产品？只需对所有需要的产品留下评价即可。",
 how_p2: "通过下方官方合作经纪商（RoboForex MT5 ProCent / ECN 或 AMarkets）的专属合作伙伴链接开设真实交易账户。",
@@ -390,6 +482,69 @@ t.textContent = i18n[currentLang].copied;
 t.style.display = 'block';
 setTimeout(() => { t.style.display = 'none'; }, 2200);
 }
+(function initFireworks() {
+const canvas = document.getElementById('ny-fireworks');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+let w, h, particles = [];
+const colors = ['#f5b82e', '#ffd966', '#ffffff', '#ff6b6b', '#4ecdc4'];
+
+function resize() {
+const box = canvas.parentElement;
+if (!box) return;
+w = canvas.width = box.offsetWidth;
+h = canvas.height = box.offsetHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function burst() {
+if (!w || !h) return;
+const x = Math.random() * w * 0.8 + w * 0.1;
+const y = Math.random() * h * 0.55 + h * 0.1;
+const color = colors[Math.floor(Math.random() * colors.length)];
+for (let i = 0; i < 28; i++) {
+const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.2;
+const speed = Math.random() * 2.4 + 0.8;
+particles.push({
+x, y,
+vx: Math.cos(angle) * speed,
+vy: Math.sin(angle) * speed,
+alpha: 1,
+decay: Math.random() * 0.018 + 0.012,
+color
+});
+}
+}
+
+setInterval(burst, 1500);
+burst();
+
+function loop() {
+ctx.clearRect(0, 0, w, h);
+for (let i = particles.length - 1; i >= 0; i--) {
+const p = particles[i];
+p.x += p.vx;
+p.y += p.vy;
+p.vy += 0.025;
+p.alpha -= p.decay;
+if (p.alpha <= 0) {
+particles.splice(i, 1);
+continue;
+}
+ctx.globalAlpha = p.alpha;
+ctx.fillStyle = p.color;
+ctx.beginPath();
+ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+ctx.fill();
+}
+ctx.globalAlpha = 1;
+requestAnimationFrame(loop);
+}
+loop();
+})();
+
+
 </script>
 </body>
 </html>
