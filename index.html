@@ -152,28 +152,128 @@ color: #fff;
 font-size: 13.5px;
 }
 
+.sparta-tree-wrap {
+position: relative;
+overflow: hidden;
+background: radial-gradient(circle at 50% 15%, rgba(245, 184, 46, 0.14) 0%, var(--card) 75%);
+border: 1px solid var(--gold);
+border-radius: 16px;
+padding: 24px 18px 0;
+margin: 18px 0 28px;
+text-align: center;
+box-shadow: 0 0 30px rgba(245, 184, 46, 0.1);
+}
+.tree-canvas-bg {
+position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+}
+.tree-layer { position: relative; z-index: 2; }
+.tree-crown-btn {
+display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+background: linear-gradient(180deg, rgba(245, 184, 46, 0.22) 0%, #0b0e14 100%);
+border: 2px solid var(--gold);
+border-radius: 14px;
+padding: 10px 24px;
+cursor: pointer;
+transition: 0.25s;
+box-shadow: 0 0 20px rgba(245, 184, 46, 0.25);
+}
+.tree-crown-btn:hover, .tree-crown-btn.active {
+background: var(--gold);
+color: #0b0e14;
+transform: scale(1.03);
+}
+.tree-crown-btn .star-icon { font-size: 24px; line-height: 1; }
+.tree-crown-btn .crown-title { font-weight: 700; font-size: 14.5px; color: #fff; }
+.tree-crown-btn:hover .crown-title, .tree-crown-btn.active .crown-title { color: #0b0e14; }
+.tree-crown-btn .crown-sub { font-size: 11.5px; color: var(--gold); }
+.tree-crown-btn:hover .crown-sub, .tree-crown-btn.active .crown-sub { color: #0b0e14; }
 
-.tree-nav {
-background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-padding: 18px 22px; margin: 18px 0 24px;
+.tree-mid-grid {
+display: grid;
+grid-template-columns: 1fr 190px 1fr;
+gap: 16px;
+align-items: stretch;
+max-width: 980px;
+margin: 0 auto;
 }
-.tree-root {
-font-weight: 700; color: var(--gold); font-size: 15px; display: flex; align-items: center; gap: 8px; cursor: pointer;
+@media (max-width: 840px) {
+.tree-mid-grid { grid-template-columns: 1fr; gap: 12px; }
 }
-.tree-branches {
-margin-left: 11px; padding-left: 20px; border-left: 2px solid var(--gold);
-display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
+.tree-branch-card {
+background: rgba(11, 14, 20, 0.92);
+border: 1px solid var(--border);
+border-top: 3px solid var(--gold);
+border-radius: 12px;
+padding: 14px;
+text-align: left;
+display: flex; flex-direction: column; justify-content: space-between;
 }
-.tree-item {
-position: relative; color: var(--text); font-size: 14px; font-weight: 500;
-cursor: pointer; padding: 6px 12px; border-radius: 6px; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+.branch-header {
+font-weight: 700; font-size: 15px; color: var(--gold); margin-bottom: 10px;
+display: flex; align-items: center; gap: 6px;
 }
-.tree-item::before {
-content: ""; position: absolute; left: -20px; top: 50%; width: 16px; height: 2px; background: var(--gold);
+.sub-branch-btn {
+width: 100%;
+text-align: left;
+background: #131822;
+border: 1px solid var(--border);
+color: var(--text);
+padding: 8px 12px;
+border-radius: 8px;
+font-size: 13px;
+font-weight: 500;
+cursor: pointer;
+margin-bottom: 6px;
+transition: 0.2s;
+display: flex; justify-content: space-between; align-items: center;
 }
-.tree-item:hover, .tree-item.active {
-background: rgba(245, 184, 46, 0.16); color: var(--gold); font-weight: 700;
+.sub-branch-btn:last-child { margin-bottom: 0; }
+.sub-branch-btn:hover, .sub-branch-btn.active {
+border-color: var(--gold);
+background: rgba(245, 184, 46, 0.15);
+color: var(--gold);
+font-weight: 700;
 }
+.tree-trunk-col {
+background: linear-gradient(180deg, #2a1f14 0%, #1b140d 100%);
+border: 2px solid #8c6239;
+border-bottom: none;
+border-radius: 12px 12px 0 0;
+padding: 14px 10px;
+display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+cursor: pointer;
+transition: 0.2s;
+}
+.tree-trunk-col:hover {
+border-color: var(--gold);
+box-shadow: 0 0 18px rgba(245, 184, 46, 0.25);
+}
+.trunk-title { font-weight: 700; color: var(--gold); font-size: 14px; }
+.trunk-sub { font-size: 11.5px; color: #d6c5b3; line-height: 1.35; }
+
+.tree-meadow-banner {
+position: relative; z-index: 2;
+margin: 0 -18px;
+background: linear-gradient(90deg, #0f2419 0%, #163324 50%, #0f2419 100%);
+border-top: 3px solid #2ea043;
+padding: 14px 20px;
+display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+cursor: pointer;
+transition: 0.2s;
+}
+.tree-meadow-banner:hover, .tree-meadow-banner.active {
+background: linear-gradient(90deg, #143323 0%, #1f4732 50%, #143323 100%);
+border-top-color: var(--gold);
+}
+.meadow-text { text-align: left; }
+.meadow-title { font-weight: 700; font-size: 15px; color: #fff; }
+.meadow-sub { font-size: 12.5px; color: #a3d9b8; }
+.meadow-cta {
+background: var(--gold); color: #0b0e14; font-weight: 700; font-size: 13px;
+padding: 8px 16px; border-radius: 8px;
+}
+
+
 /* МОДАЛЬНОЕ ОКНО КОНТАКТОВ */
 .modal-bg {
 display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -241,19 +341,77 @@ color: var(--muted); font-size: 12.5px; line-height: 1.55;
 </div>
 
 <main class="wrap">
-<nav class="tree-nav">
-  <div class="tree-root active" onclick="filterCatalog('all', this)">🌳 Экосистема SPARTA Algo &amp; Risk HQ (Показать всё)</div>
-  <div class="tree-branches">
-    <div class="tree-item" onclick="filterCatalog('dev', this)">💻 Ветка 1: Разработка советников и панелей на заказ (MT4 / MT5)</div>
-    <div class="tree-item" onclick="filterCatalog('pro', this)">⚔️ Ветка 2: PRO Советники и Разгрузчики просадок (4 инструмента)</div>
-    <div class="tree-item" onclick="filterCatalog('free', this)">🎁 Ветка 3: Бесплатные утилиты и стратегия запуска от $10</div>
-    <div class="tree-item" onclick="filterCatalog('partners', this)">🤝 Ветка 4: Партнёрские брокеры и получение лицензий</div>
+
+
+
+<section class="sparta-tree-wrap">
+  <!-- Салют на фоне дерева -->
+  <canvas id="tree-fireworks" class="tree-canvas-bg"></canvas>
+
+  <div class="tree-layer">
+    <!-- МАКУШКА: ЗВЕЗДА И ПОДАРКИ -->
+    <div class="tree-crown-btn active" onclick="filterCatalog('all', this)">
+      <span class="star-icon">⭐</span>
+      <span class="crown-title" data-i18n="tr_crown_t">ПОДАРКИ, АКЦИИ И СТРАТЕГИИ</span>
+      <span class="crown-sub" data-i18n="tr_crown_s">Новогодний бонус до 14 января • Показать всё</span>
+    </div>
+
+    <!-- SVG-ВЕТВИ ОТ МАКУШКИ К БОКОВЫМ БЛОКАМ И СТВОЛУ -->
+    <svg viewBox="0 0 800 42" style="width: 100%; max-width: 760px; height: 42px; display: block; margin: 0 auto;" preserveAspectRatio="none">
+      <path d="M400 0 L400 42 M400 18 Q250 18 160 42 M400 18 Q550 18 640 42" stroke="#f5b82e" stroke-width="2.5" fill="none"/>
+      <circle cx="400" cy="18" r="4.5" fill="#f5b82e"/>
+    </svg>
+
+    <!-- СРЕДНИЙ ЯРУС: ЛЕВАЯ ВЕТКА + СТВОЛ + ПРАВАЯ ВЕТКА -->
+    <div class="tree-mid-grid">
+      <!-- ЛЕВАЯ ВЕТКА: БЕСПЛАТНЫЕ -->
+      <div class="tree-branch-card">
+        <div class="branch-header" data-i18n="tr_left_h">🎁 БЕСПЛАТНЫЕ СОВЕТНИКИ</div>
+        <div>
+          <button class="sub-branch-btn" onclick="filterCatalog('partners', this)">
+            <span data-i18n="tr_left_b1">🤝 Бесплатные за регистрацию</span>
+            <span>→</span>
+          </button>
+          <button class="sub-branch-btn" onclick="filterCatalog('promo', this)">
+            <span data-i18n="tr_left_b2">⭐ Мои бесплатные за отзыв на Маркете</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ЦЕНТРАЛЬНЫЙ СТВОЛ: КОНТАКТЫ -->
+      <div class="tree-trunk-col" onclick="toggleContacts(true)">
+        <span style="font-size: 22px;">🪵</span>
+        <div class="trunk-title" data-i18n="tr_trunk_t">КОНТАКТЫ</div>
+        <div class="trunk-sub" data-i18n="tr_trunk_s">@Vit_Sparta<br>@Sparta_HQ<br>Нажать для связи</div>
+      </div>
+
+      <!-- ПРАВАЯ ВЕТКА: ПЛАТНЫЕ -->
+      <div class="tree-branch-card">
+        <div class="branch-header" data-i18n="tr_right_h">⚔️ ПЛАТНЫЕ СОВЕТНИКИ</div>
+        <div>
+          <button class="sub-branch-btn" onclick="filterCatalog('pro', this)">
+            <span data-i18n="tr_right_b1">💎 Мои платные PRO-версии (4 шт.)</span>
+            <span>→</span>
+          </button>
+          <button class="sub-branch-btn" onclick="filterCatalog('pro', this)">
+            <span data-i18n="tr_right_b2">📦 Сторонние проверенные роботы</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
-</nav>
 
-
-
-
+  <!-- ПОЛЯНА-ФУНДАМЕНТ ПОД СТВОЛОМ: РАЗРАБОТКА -->
+  <div class="tree-meadow-banner" onclick="filterCatalog('dev', this)">
+    <div class="meadow-text">
+      <div class="meadow-title" data-i18n="tr_meadow_t">🌱 ПОЛЯНА РАЗРАБОТКИ: Написание и правка советников на заказ (MT4 / MT5)</div>
+      <div class="meadow-sub" data-i18n="tr_meadow_s">Индивидуальные роботы, панели управления, тралы и интеграция с Telegram • Мониторинг Myfxbook</div>
+    </div>
+    <div class="meadow-cta" data-i18n="tr_meadow_btn">Открыть раздел →</div>
+  </div>
+</section>
 
 <section class="hero" style="padding-bottom: 0;">
 <div class="ny-gift-box">
@@ -506,7 +664,20 @@ mon_box_html: "<strong>📊 Демонстрация работы мультив
 
 
 dev_btn_tg: "Обсудить ТЗ в Telegram ↗",
-dev_btn_mql: "Заказать через MQL5 Фриланс ↗"
+
+tr_crown_t: "ПОДАРКИ, АКЦИИ И СТРАТЕГИИ",
+tr_crown_s: "Новогодний бонус до 14 января • Показать всё",
+tr_left_h: "🎁 БЕСПЛАТНЫЕ СОВЕТНИКИ",
+tr_left_b1: "🤝 Бесплатные за регистрацию",
+tr_left_b2: "⭐ Мои бесплатные за отзыв на Маркете",
+tr_trunk_t: "КОНТАКТЫ",
+tr_trunk_s: "@Vit_Sparta • @Sparta_HQ • Нажать для связи",
+tr_right_h: "⚔️ ПЛАТНЫЕ СОВЕТНИКИ",
+tr_right_b1: "💎 Мои платные PRO-версии (4 шт.)",
+tr_right_b2: "📦 Сторонние проверенные роботы",
+tr_meadow_t: "🌱 ПОЛЯНА РАЗРАБОТКИ: Написание и правка советников на заказ (MT4 / MT5)",
+tr_meadow_s: "Индивидуальные роботы, панели управления и интеграция с Telegram • Мониторинг Myfxbook",
+tr_meadow_btn: "Открыть раздел →"
 
 
 },
@@ -556,7 +727,22 @@ dev_title: "💻 CUSTOM EA & TRADING PANEL DEVELOPMENT (MT4 / MT5)",
 mon_box_html: "<strong>📊 Multi-Currency Code Performance (Forward Test):</strong><br>Live forward test of a 20+ currency pair basket managed by SPARTA RSI+ and drawdown control modules (1,600+ trades executed, +17.43% gain, 11.91% max drawdown).",
 
 dev_btn_tg: "Discuss Project on Telegram ↗",
-dev_btn_mql: "Hire via MQL5 Freelance ↗"
+
+
+
+tr_crown_t: "GIFTS, PROMOS & STRATEGIES",
+tr_crown_s: "New Year Bonus until Jan 14 • Show All",
+tr_left_h: "🎁 FREE EXPERT ADVISORS",
+tr_left_b1: "🤝 Free via Broker Registration",
+tr_left_b2: "⭐ My Free EAs for Market Review",
+tr_trunk_t: "CONTACTS",
+tr_trunk_s: "@Vit_Sparta • @Sparta_HQ • Click to Contact",
+tr_right_h: "⚔️ PAID EXPERT ADVISORS",
+tr_right_b1: "💎 My Paid PRO Versions (4 EAs)",
+tr_right_b2: "📦 Verified Third-Party Robots",
+tr_meadow_t: "🌱 DEV MEADOW: Custom EA Coding & Modification (MT4 / MT5)",
+tr_meadow_s: "Custom robots, GUI dashboards & Telegram integration • Live Myfxbook Track Record",
+tr_meadow_btn: "Open Section →"
 
 
 },
@@ -609,7 +795,22 @@ mon_box_html: "<strong>📊 多货币对算法运行实测 (Forward Test)：</st
 
 
 dev_btn_tg: "在 Telegram 沟通需求 ↗",
-dev_btn_mql: "通过 MQL5 自由职业平台下单 ↗"
+
+
+tr_crown_t: "好礼、限时活动与实战策略",
+tr_crown_s: "1 月 14 日前新年特惠 • 显示全部",
+tr_left_h: "🎁 免费交易机器人",
+tr_left_b1: "🤝 合作经纪商注册免费领",
+tr_left_b2: "⭐ MQL5 评价免费领我的 PRO 版",
+tr_trunk_t: "联系方式",
+tr_trunk_s: "@Vit_Sparta • @Sparta_HQ • 点击联系",
+tr_right_h: "⚔️ 付费商业级机器人",
+tr_right_b1: "💎 我的 PRO 商业版 (4 款)",
+tr_right_b2: "📦 精选第三方实盘机器人",
+tr_meadow_t: "🌱 定制开发草坪：MT4 / MT5 策略编写与代码修改",
+tr_meadow_s: "定制 EA、图表控制面板及 Telegram 集成 • Myfxbook 实盘监控",
+tr_meadow_btn: "进入开发专区 →"
+
 
 }
 };
@@ -650,7 +851,9 @@ t.style.display = 'block';
 setTimeout(() => { t.style.display = 'none'; }, 2200);
 }
 (function initFireworks() {
-const canvas = document.getElementById('ny-fireworks');
+
+document.getElementById('tree-fireworks')
+
 if (!canvas) return;
 const ctx = canvas.getContext('2d');
 let w, h, particles = [];
@@ -717,8 +920,10 @@ function toggleContacts(show) {
   if (modal) modal.style.display = show ? 'flex' : 'none';
 }
 
-function filterCatalog(cat, el) {
-  document.querySelectorAll('.tree-item, .tree-root').forEach(b => b.classList.remove('active'));
+function filterCatalog(cat, el)
+
+ {
+ document.querySelectorAll('.tree-crown-btn, .sub-branch-btn, .tree-meadow-banner').forEach(b => b.classList.remove('active'));
   if (el) el.classList.add('active');
   
   const hero = document.querySelectorAll('.hero');
