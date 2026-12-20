@@ -145,6 +145,26 @@ border-radius: 8px;
 color: #fff;
 font-size: 13.5px;
 }
+
+.catalog-nav {
+display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 24px;
+padding-bottom: 14px; border-bottom: 1px solid var(--border);
+}
+.cat-btn {
+background: var(--card); color: var(--text); border: 1px solid var(--border);
+padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+.cat-btn:hover, .cat-btn.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
+.price-tag {
+display: inline-block; background: rgba(245, 184, 46, 0.14); color: var(--gold);
+padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; margin-bottom: 10px;
+}
+footer {
+margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+color: var(--muted); font-size: 12.5px; line-height: 1.55;
+}
+
+
 </style>
 </head>
 <body>
@@ -161,6 +181,16 @@ font-size: 13.5px;
 </header>
 
 <main class="wrap">
+
+<nav class="catalog-nav">
+  <button class="cat-btn active" onclick="filterCatalog('all', this)" data-i18n="cat_all">🔥 Все продукты и услуги</button>
+  <button class="cat-btn" onclick="filterCatalog('pro', this)" data-i18n="cat_pro">⚔️ PRO Советники и Разгрузчики</button>
+  <button class="cat-btn" onclick="filterCatalog('free', this)" data-i18n="cat_free">🎁 Бесплатные утилиты</button>
+  <button class="cat-btn" onclick="filterCatalog('dev', this)" data-i18n="cat_dev">💻 Разработка на заказ (MT4/MT5)</button>
+  <button class="cat-btn" onclick="filterCatalog('partners', this)" data-i18n="cat_partners">🤝 Условия и Партнёры</button>
+</nav>
+
+
 
 <section class="hero" style="padding-bottom: 0;">
 <div class="ny-gift-box">
@@ -353,6 +383,12 @@ font-size: 13.5px;
 
 </div>
 </main>
+
+<footer class="wrap">
+  <p><strong>SPARTA Algo &amp; Risk HQ</strong> — разработка программного обеспечения для автоматизации торговли в MetaTrader 4 и MetaTrader 5.</p>
+  <p style="margin-top: 8px;"><strong>Важная юридическая информация и отказ от ответственности:</strong> Все представленные на сайте программы (советники, индикаторы, скрипты, утилиты) предоставляются на условиях «как есть» (AS IS) исключительно в информационных и технических целях. Сайт не осуществляет брокерскую деятельность, не принимает средства в управление и не даёт финансовых или инвестиционных рекомендаций. Торговля на финансовых рынках сопряжена с высоким уровнем риска потери капитала. Результаты прошлых тестов и мониторингов не гарантируют доходность в будущем. Перед запуском на реальном счёте обязательно протестируйте алгоритмы на демо-счёте.</p>
+</footer>
+
 <div id="toast" class="toast">Скопировано!</div>
 
 <script>
@@ -600,7 +636,35 @@ requestAnimationFrame(loop);
 loop();
 })();
 
+function filterCatalog(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const hero = document.querySelectorAll('.hero');
+  const partnersGrid = document.querySelectorAll('.grid-2')[0];
+  const stratBox = document.querySelector('.strategy-box:not(#freelance-section)');
+  const proTitle = document.querySelector('[data-i18n="pro_title"]');
+  const proGrid = document.querySelectorAll('.grid-2')[1];
+  const devBox = document.getElementById('freelance-section');
 
+  // Сначала показываем всё при выборе 'all'
+  [...hero, partnersGrid, stratBox, proTitle, proGrid, devBox].forEach(el => {
+    if (el) el.style.display = (cat === 'all') ? '' : 'none';
+  });
+
+  if (cat === 'pro') {
+    if (proTitle) proTitle.style.display = '';
+    if (proGrid) proGrid.style.display = '';
+  } else if (cat === 'dev') {
+    if (devBox) devBox.style.display = '';
+  } else if (cat === 'partners') {
+    hero.forEach(h => h.style.display = '');
+    if (partnersGrid) partnersGrid.style.display = '';
+    if (stratBox) stratBox.style.display = '';
+  } else if (cat === 'free') {
+    if (stratBox) stratBox.style.display = '';
+  }
+}
 </script>
 <script>
 document.addEventListener('click', function(e) {
