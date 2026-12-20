@@ -343,8 +343,16 @@ background: #0b0e14; border: 1px solid var(--border); padding: 10px 14px; border
 
 
 footer {
-margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
-color: var(--muted); font-size: 12.5px; line-height: 1.55;
+
+
+
+
+/* СКРЫВАЕМ ВСЕ РАЗДЕЛЫ ПО УМОЛЧАНИЮ — НА ГЛАВНОЙ ТОЛЬКО ДЕРЕВО */
+main.wrap > section.hero,
+main.wrap > .grid-2,
+main.wrap > .strategy-box,
+main.wrap > h2.section-title {
+  display: none;
 }
 
 
@@ -984,36 +992,51 @@ function toggleContacts(show) {
   if (modal) modal.style.display = show ? 'flex' : 'none';
 }
 
-function filterCatalog(cat, el)
 
- {
- document.querySelectorAll('.tree-crown-btn, .sub-branch-btn, .tree-meadow-banner').forEach(b => b.classList.remove('active'));
+function filterCatalog(cat, el) {
+  document.querySelectorAll('.tree-crown-btn, .sub-branch-btn, .tree-meadow-banner').forEach(b => b.classList.remove('active'));
   if (el) el.classList.add('active');
   
-  const hero = document.querySelectorAll('.hero');
-  const partnersGrid = document.querySelectorAll('.grid-2')[0];
-  const stratBox = document.querySelector('.strategy-box:not(#freelance-section)');
-  const proTitle = document.querySelector('[data-i18n="pro_title"]');
-  const proGrid = document.querySelectorAll('.grid-2')[1];
-  const devBox = document.getElementById('freelance-section');
+  const heroes = document.querySelectorAll('.hero');
+  const promoBox = heroes[0];      // Новогодний подарок (акция за отзыв без брокера)
+  const howToBox = heroes[1];      // Инструкция получения PRO по партнёрке
+  const partnersGrid = document.querySelectorAll('.grid-2')[0]; // Карточки RoboForex и AMarkets
+  const stratBox = document.querySelector('.strategy-box:not(#freelance-section)'); // Рекомендуемая стратегия от $10
+  const proTitle = document.querySelector('[data-i18n="pro_title"]'); // Заголовок платных PRO
+  const proGrid = document.querySelectorAll('.grid-2')[1]; // 4 карточки PRO роботов
+  const devBox = document.getElementById('freelance-section'); // Поляна разработки
 
-  [...hero, partnersGrid, stratBox, proTitle, proGrid, devBox].forEach(item => {
-    if (item) item.style.display = (cat === 'all') ? '' : 'none';
+  // Сначала прячем абсолютно все разделы
+  [promoBox, howToBox, partnersGrid, stratBox, proTitle, proGrid, devBox].forEach(item => {
+    if (item) item.style.display = 'none';
   });
 
-  if (cat === 'pro') {
-    if (proTitle) proTitle.style.display = '';
-    if (proGrid) proGrid.style.display = '';
-  } else if (cat === 'dev') {
-    if (devBox) devBox.style.display = '';
+  if (cat === 'all') {
+    // Клик по Звезде: открываем Подарки, Акцию и Рекомендуемую стратегию
+    if (promoBox) promoBox.style.display = 'block';
+    if (stratBox) stratBox.style.display = 'block';
   } else if (cat === 'partners') {
-    hero.forEach(h => h.style.display = '');
-    if (partnersGrid) partnersGrid.style.display = '';
-    if (stratBox) stratBox.style.display = '';
-  } else if (cat === 'free') {
-    if (stratBox) stratBox.style.display = '';
+    // Левая ветка -> Бесплатные за регистрацию у брокера
+    if (howToBox) howToBox.style.display = 'block';
+    if (partnersGrid) partnersGrid.style.display = 'grid';
+    if (stratBox) stratBox.style.display = 'block';
+  } else if (cat === 'promo') {
+    // Левая ветка -> Мои бесплатные за отзыв на Маркете
+    if (promoBox) promoBox.style.display = 'block';
+  } else if (cat === 'pro') {
+    // Правая ветка -> Платные PRO советники
+    if (proTitle) proTitle.style.display = 'block';
+    if (proGrid) proGrid.style.display = 'grid';
+  } else if (cat === 'dev') {
+    // Зелёная поляна -> Разработка на заказ
+    if (devBox) devBox.style.display = 'block';
   }
+
+  // Плавная прокрутка к открытому разделу
+  window.scrollTo({ top: document.querySelector('.sparta-tree-wrap').offsetHeight - 40, behavior: 'smooth' });
 }
+
+
 
 
 
