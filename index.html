@@ -341,11 +341,10 @@ background: #0b0e14; border: 1px solid var(--border); padding: 10px 14px; border
 
 
 
-
 footer {
-
-
-
+margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+color: var(--muted); font-size: 12.5px; line-height: 1.55;
+}
 
 /* СКРЫВАЕМ ВСЕ РАЗДЕЛЫ ПО УМОЛЧАНИЮ — НА ГЛАВНОЙ ТОЛЬКО ДЕРЕВО */
 main.wrap > section.hero,
@@ -354,6 +353,7 @@ main.wrap > .strategy-box,
 main.wrap > h2.section-title {
   display: none;
 }
+
 
 
 </style>
@@ -666,11 +666,6 @@ main.wrap > h2.section-title {
 </section>
 
 
-  <div class="btn-row">
-    <a href="https://t.me" target="_blank" class="btn btn-primary" data-i18n="dev_btn_tg" data-goatcounter-click="click-dev-telegram">Обсудить ТЗ в Telegram ↗</a>
-    <a href="https://mql5.com" target="_blank" class="btn btn-secondary" data-i18n="dev_btn_mql" data-goatcounter-click="click-dev-mql5">Заказать через MQL5 Фриланс ↗</a>
-  </div>
-</section>
 
 
 </div>
@@ -742,7 +737,7 @@ tr_right_b1: "💎 Мои платные PRO-версии (4 шт.)",
 tr_right_b2: "📦 Сторонние проверенные роботы",
 tr_meadow_t: "🌱 ПОЛЯНА РАЗРАБОТКИ: Написание и правка советников на заказ (MT4 / MT5)",
 tr_meadow_s: "Индивидуальные роботы, панели управления и интеграция с Telegram • Мониторинг Myfxbook",
-tr_meadow_btn: "Открыть раздел →"
+tr_meadow_btn: "Открыть раздел →",
 tr_cloud_t: "☁️ ОБЛАКО СТАТИСТИКИ: Мониторинг мультивалютной системы SPARTA RSI+",
 tr_cloud_s: "20+ валютных пар • 1 620+ сделок • Прирост +17.43% при просадке 11.91% (Live Forward Test)",
 tr_cloud_btn: "📈 Открыть Myfxbook ↗"
@@ -808,7 +803,7 @@ tr_right_b1: "💎 My Paid PRO Versions (4 EAs)",
 tr_right_b2: "📦 Verified Third-Party Robots",
 tr_meadow_t: "🌱 DEV MEADOW: Custom EA Coding & Modification (MT4 / MT5)",
 tr_meadow_s: "Custom robots, GUI dashboards & Telegram integration • Live Myfxbook Track Record",
-tr_meadow_btn: "Open Section →"
+tr_meadow_btn: "Open Section →",
 tr_cloud_t: "☁️ LIVE STATS CLOUD: Multi-Currency System Track Record (SPARTA RSI+)",
 tr_cloud_s: "20+ Currency Pairs • 1,620+ Trades • +17.43% Gain & 11.91% Drawdown (Forward Test)",
 tr_cloud_btn: "📈 View Myfxbook ↗"
@@ -876,7 +871,7 @@ tr_right_b1: "💎 我的 PRO 商业版 (4 款)",
 tr_right_b2: "📦 精选第三方实盘机器人",
 tr_meadow_t: "🌱 定制开发草坪：MT4 / MT5 策略编写与代码修改",
 tr_meadow_s: "定制 EA、图表控制面板及 Telegram 集成 • Myfxbook 实盘监控",
-tr_meadow_btn: "进入开发专区 →"
+tr_meadow_btn: "进入开发专区 →",
 
 tr_cloud_t: "☁️ 实盘数据云端：多货币对系统监控记录 (SPARTA RSI+)",
 tr_cloud_s: "20+ 个货币对 • 1,620+ 笔交易 • 收益 +17.43% / 最大回撤 11.91% (前瞻实测)",
@@ -924,7 +919,7 @@ setTimeout(() => { t.style.display = 'none'; }, 2200);
 }
 (function initFireworks() {
 
-document.getElementById('tree-fireworks')
+const canvas = document.getElementById('tree-fireworks');
 
 if (!canvas) return;
 const ctx = canvas.getContext('2d');
