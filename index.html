@@ -444,13 +444,15 @@ main.wrap > h2.section-title {
         </div>
       </div>
 
-      <!-- ЦЕНТРАЛЬНЫЙ СТВОЛ: КОНТАКТЫ -->
-      <div class="tree-trunk-col" onclick="toggleContacts(true)">
-        <span style="font-size: 22px;">🪵</span>
-        <div class="trunk-title" data-i18n="tr_trunk_t">КОНТАКТЫ</div>
-        <div class="trunk-sub" data-i18n="tr_trunk_s">@Vit_Sparta<br>@Sparta_HQ<br>Нажать для связи</div>
+
+  <!-- ЦЕНТРАЛЬНЫЙ СТВОЛ: БАРАХОЛКА -->
+      <div class="tree-trunk-col" onclick="filterCatalog('flea', this)">
+        <span style="font-size: 24px;">📦</span>
+        <div class="trunk-title" data-i18n="tr_trunk_t">БАРАХОЛКА</div>
+        <div class="trunk-sub" data-i18n="tr_trunk_s">Бесплатные индикаторы и скрипты • Скачать в 1 клик</div>
       </div>
 
+      
       <!-- ПРАВАЯ ВЕТКА: ПЛАТНЫЕ -->
       <div class="tree-branch-card">
         <div class="branch-header" data-i18n="tr_right_h">⚔️ ПЛАТНЫЕ СОВЕТНИКИ</div>
@@ -570,6 +572,38 @@ main.wrap > h2.section-title {
       </ul>
       <div class="btn-row">
         <button type="button" class="btn btn-primary" onclick="toggleContacts(true)">📩 Claim EA via Telegram</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- РАЗДЕЛ БАРАХОЛКА (ПРЯМОЕ СКАЧИВАНИЕ В 1 КЛИК БЕЗ РЕГИСТРАЦИИ) -->
+<section id="flea-market-section" style="display: none; margin-top: 28px;">
+  <div class="strategy-box" style="margin-top: 0; border-color: #8c6239;">
+    <div class="badge" style="background: rgba(140, 98, 57, 0.25); color: #e6c29f;">AS-IS ARCHIVE • FREE DIRECT DOWNLOAD</div>
+    <h3>📦 Flea Market / Барахолка (Free Indicators &amp; Scripts for MT4 / MT5)</h3>
+    <p style="color: var(--muted); font-size: 13.5px;">
+      Public tools collected from trading forums and Telegram channels. Provided <strong>"AS IS"</strong> for testing and research — download in 1 click without registration.
+    </p>
+
+    <div class="grid-2" style="margin-top: 16px;">
+      <!-- Пример первой карточки для Барахолки (загрузите файлы в files/ind-free/) -->
+      <div class="card">
+        <div class="badge">MT5 • INDICATOR • NON-REPAINT</div>
+        <h3>Vulture Signal MT5</h3>
+        <p style="font-size: 13.5px;">Non-repainting arrow signal indicator for MetaTrader 5 with built-in trend filter and sound alerts.</p>
+        <div class="btn-row">
+          <a href="files/ind-free/Vulture_Signal.ex5" download class="btn btn-secondary">⬇️ Download .ex5 (Free)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge">MT5 • INDICATOR • SIGNALS</div>
+        <h3>MRPFX Signal MT5</h3>
+        <p style="font-size: 13.5px;">Trend &amp; reversal signal indicator highlighting Buy/Sell entry setups for Forex pairs and Gold (XAUUSD).</p>
+        <div class="btn-row">
+          <a href="files/ind-free/MRPFX.ex5" download class="btn btn-secondary">⬇️ Download .ex5 (Free)</a>
+        </div>
       </div>
     </div>
   </div>
@@ -763,8 +797,13 @@ tr_crown_s: "Новогодний бонус до 14 января • Показ
 tr_left_h: "🎁 БЕСПЛАТНЫЕ СОВЕТНИКИ",
 tr_left_b1: "🤝 Бесплатные за регистрацию",
 tr_left_b2: "⭐ Мои бесплатные за отзыв на Маркете",
-tr_trunk_t: "КОНТАКТЫ",
-tr_trunk_s: "@Vit_Sparta • @Sparta_HQ • Нажать для связи",
+
+
+tr_trunk_t: "БАРАХОЛКА",
+tr_trunk_s: "Бесплатные индикаторы и скрипты • В 1 клик",
+
+
+
 tr_right_h: "⚔️ ПЛАТНЫЕ СОВЕТНИКИ",
 tr_right_b1: "💎 Мои платные PRO-версии (4 шт.)",
 tr_right_b2: "📦 Сторонние проверенные роботы",
@@ -829,8 +868,12 @@ tr_crown_s: "New Year Bonus until Jan 14 • Show All",
 tr_left_h: "🎁 FREE EXPERT ADVISORS",
 tr_left_b1: "🤝 Free via Broker Registration",
 tr_left_b2: "⭐ My Free EAs for Market Review",
-tr_trunk_t: "CONTACTS",
-tr_trunk_s: "@Vit_Sparta • @Sparta_HQ • Click to Contact",
+
+tr_trunk_t: "FLEA MARKET",
+tr_trunk_s: "Free Indicators & Scripts • 1-Click Download",
+
+
+
 tr_right_h: "⚔️ PAID EXPERT ADVISORS",
 tr_right_b1: "💎 My Paid PRO Versions (4 EAs)",
 tr_right_b2: "📦 Verified Third-Party Robots",
@@ -897,8 +940,11 @@ tr_crown_s: "1 月 14 日前新年特惠 • 显示全部",
 tr_left_h: "🎁 免费交易机器人",
 tr_left_b1: "🤝 合作经纪商注册免费领",
 tr_left_b2: "⭐ MQL5 评价免费领我的 PRO 版",
-tr_trunk_t: "联系方式",
-tr_trunk_s: "@Vit_Sparta • @Sparta_HQ • 点击联系",
+
+tr_trunk_t: "免费百宝箱",
+tr_trunk_s: "免费指标与脚本 • 一键直接下载",
+
+
 tr_right_h: "⚔️ 付费商业级机器人",
 tr_right_b1: "💎 我的 PRO 商业版 (4 款)",
 tr_right_b2: "📦 精选第三方实盘机器人",
@@ -1024,20 +1070,21 @@ function toggleContacts(show) {
 
 
 function filterCatalog(cat, el) {
-  document.querySelectorAll('.tree-crown-btn, .sub-branch-btn, .tree-meadow-banner').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tree-crown-btn, .sub-branch-btn, .tree-trunk-col, .tree-meadow-banner').forEach(b => b.classList.remove('active'));
   if (el) el.classList.add('active');
   
   const heroes = document.querySelectorAll('.hero');
-  const promoBox = heroes[0];      // Акция за отзыв (без брокера)
-  const howToBox = heroes[1];      // Инструкция получения по брокеру
+  const promoBox = heroes[0];      // Новогодний подарок / акция
+  const howToBox = heroes[1];      // Инструкция получения ваших PRO за отзыв / регистрацию
   const partnersGrid = document.querySelectorAll('.grid-2')[0]; // Карточки брокеров
   const verifiedSection = document.getElementById('verified-ea-section'); // Проверенные советники
+  const fleaSection = document.getElementById('flea-market-section'); // Ствол: Барахолка
   const stratBox = document.querySelector('.strategy-box:not(#freelance-section)'); // Стратегия от $10
   const proTitle = document.querySelector('[data-i18n="pro_title"]'); // Заголовок платных PRO
-  const proGrid = document.querySelectorAll('.grid-2')[2]; // 4 карточки PRO роботов
+  const proGrid = document.querySelectorAll('.grid-2')[3]; // 4 карточки PRO роботов (индекс 3!)
   const devBox = document.getElementById('freelance-section'); // Поляна разработки
 
-  [promoBox, howToBox, partnersGrid, verifiedSection, stratBox, proTitle, proGrid, devBox].forEach(item => {
+  [promoBox, howToBox, partnersGrid, verifiedSection, fleaSection, stratBox, proTitle, proGrid, devBox].forEach(item => {
     if (item) item.style.display = 'none';
   });
 
@@ -1046,11 +1093,12 @@ function filterCatalog(cat, el) {
     if (stratBox) stratBox.style.display = 'block';
   } else if (cat === 'partners') {
     if (verifiedSection) verifiedSection.style.display = 'block';
-    if (howToBox) howToBox.style.display = 'block';
     if (partnersGrid) partnersGrid.style.display = 'grid';
-    if (stratBox) stratBox.style.display = 'block';
+  } else if (cat === 'flea') {
+    if (fleaSection) fleaSection.style.display = 'block';
   } else if (cat === 'promo') {
     if (promoBox) promoBox.style.display = 'block';
+    if (howToBox) howToBox.style.display = 'block';
   } else if (cat === 'pro') {
     if (proTitle) proTitle.style.display = 'block';
     if (proGrid) proGrid.style.display = 'grid';
@@ -1060,9 +1108,6 @@ function filterCatalog(cat, el) {
 
   window.scrollTo({ top: document.querySelector('.sparta-tree-wrap').offsetHeight - 40, behavior: 'smooth' });
 }
-
-
-
 
 </script>
 <script>
