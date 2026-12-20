@@ -77,12 +77,18 @@ padding: 10px 14px; display: flex; justify-content: space-between; align-items: 
 .btn-row { display: flex; gap: 10px; }
 .btn {
 flex: 1; height: 42px; display: inline-flex; align-items: center; justify-content: center;
-border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: 0.2s;
+border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition:
+0.2s;
 }
-.btn-primary { background: var(--gold); color: #0b0e14; }
-.btn-primary:hover { background: var(--gold-hover); }
-.btn-secondary { background: #1c2331; color: var(--text); border: 1px solid var(--border); }
-.btn-secondary:hover { border-color: var(--gold); }
+
+
+.btn-primary { background: var(--gold); color: #0b0e14 !important; font-weight: 700; }
+.btn-primary:hover { background: var(--gold-hover); color: #000000 !important; }
+.btn-secondary { background: #1c2331; color: var(--text) !important; border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold) !important; }
+
+
+
 .section-title { font-size: 20px; font-weight: 700; margin: 32px 0 16px; color: #fff; }
 .shot-img {
 width: 100%; height: 225px; object-fit: cover; border-radius: 8px;
@@ -146,19 +152,50 @@ color: #fff;
 font-size: 13.5px;
 }
 
-.catalog-nav {
-display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 24px;
-padding-bottom: 14px; border-bottom: 1px solid var(--border);
+
+.tree-nav {
+background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+padding: 18px 22px; margin: 18px 0 24px;
 }
-.cat-btn {
-background: var(--card); color: var(--text); border: 1px solid var(--border);
-padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.2s;
+.tree-root {
+font-weight: 700; color: var(--gold); font-size: 15px; display: flex; align-items: center; gap: 8px; cursor: pointer;
 }
-.cat-btn:hover, .cat-btn.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
-.price-tag {
-display: inline-block; background: rgba(245, 184, 46, 0.14); color: var(--gold);
-padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; margin-bottom: 10px;
+.tree-branches {
+margin-left: 11px; padding-left: 20px; border-left: 2px solid var(--gold);
+display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
 }
+.tree-item {
+position: relative; color: var(--text); font-size: 14px; font-weight: 500;
+cursor: pointer; padding: 6px 12px; border-radius: 6px; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+}
+.tree-item::before {
+content: ""; position: absolute; left: -20px; top: 50%; width: 16px; height: 2px; background: var(--gold);
+}
+.tree-item:hover, .tree-item.active {
+background: rgba(245, 184, 46, 0.16); color: var(--gold); font-weight: 700;
+}
+/* МОДАЛЬНОЕ ОКНО КОНТАКТОВ */
+.modal-bg {
+display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0, 0, 0, 0.78); z-index: 100; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-card {
+background: var(--card); border: 1px solid var(--gold); border-radius: 12px;
+max-width: 440px; width: 100%; padding: 24px; position: relative;
+}
+.modal-close {
+position: absolute; top: 14px; right: 16px; background: none; border: none;
+color: var(--muted); font-size: 20px; cursor: pointer;
+}
+.contact-row {
+display: flex; justify-content: space-between; align-items: center;
+background: #0b0e14; border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; margin-top: 10px; font-size: 14px;
+}
+.contact-row a { color: var(--gold); text-decoration: none; font-weight: 600; }
+
+
+
+
 footer {
 margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
 color: var(--muted); font-size: 12.5px; line-height: 1.55;
@@ -171,24 +208,50 @@ color: var(--muted); font-size: 12.5px; line-height: 1.55;
 <header>
 <div class="wrap top-bar">
 <div class="brand">⚔️ SPARTA <span>Algo & Risk HQ</span></div>
-<div class="top-contacts">📩 Telegram: <a href="https://t.me/Vit_Sparta" target="_blank" data-goatcounter-click="click-telegram-vit">@Vit_Sparta</a> • <a href="https://t.me/Sparta_HQ" target="_blank" data-goatcounter-click="click-telegram-hq">@Sparta_HQ</a> • 📧 Nocsus2007@gmail.com</div>
-<div class="lang-switch">
-<button class="lang-btn active" onclick="setLang('ru')" id="btn-ru" data-goatcounter-click="lang-ru">RU</button>
-<button class="lang-btn" onclick="setLang('en')" id="btn-en" data-goatcounter-click="lang-en">EN</button>
-<button class="lang-btn" onclick="setLang('zh')" id="btn-zh" data-goatcounter-click="lang-zh">中文</button>
+<div style="display: flex; gap: 10px; align-items: center;">
+  <button class="btn btn-secondary" style="height: 34px; padding: 0 14px; font-size: 13px;" onclick="toggleContacts(true)">📞 Контакты / Связь</button>
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('ru')" id="btn-ru">RU</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+    <button class="lang-btn" onclick="setLang('zh')" id="btn-zh">中文</button>
+  </div>
 </div>
 </div>
 </header>
 
-<main class="wrap">
+<!-- ВСПЛЫВАЮЩЕЕ ОКНО КОНТАКТОВ -->
+<div class="modal-bg" id="contacts-modal" onclick="if(event.target===this) toggleContacts(false)">
+  <div class="modal-card">
+    <button class="modal-close" onclick="toggleContacts(false)">✕</button>
+    <h3 style="color: #fff; margin-bottom: 6px;">📞 Связаться с разработчиком</h3>
+    <p style="color: var(--muted); font-size: 13.5px; margin-bottom: 14px;">По вопросам заказа советников (MT4/MT5), получения PRO-версий и техподдержки:</p>
+    <div class="contact-row">
+      <span>Telegram (личный):</span>
+      <a href="https://t.me" target="_blank">@Vit_Sparta ↗</a>
+    </div>
+    <div class="contact-row">
+      <span>Telegram-канал:</span>
+      <a href="https://t.me" target="_blank">@Sparta_HQ ↗</a>
+    </div>
+    <div class="contact-row">
+      <span>Email (без VPN):</span>
+      <a href="mailto:Nocsus2007@gmail.com">Nocsus2007@gmail.com</a>
+    </div>
+  </div>
+</div>
 
-<nav class="catalog-nav">
-  <button class="cat-btn active" onclick="filterCatalog('all', this)" data-i18n="cat_all">🔥 Все продукты и услуги</button>
-  <button class="cat-btn" onclick="filterCatalog('pro', this)" data-i18n="cat_pro">⚔️ PRO Советники и Разгрузчики</button>
-  <button class="cat-btn" onclick="filterCatalog('free', this)" data-i18n="cat_free">🎁 Бесплатные утилиты</button>
-  <button class="cat-btn" onclick="filterCatalog('dev', this)" data-i18n="cat_dev">💻 Разработка на заказ (MT4/MT5)</button>
-  <button class="cat-btn" onclick="filterCatalog('partners', this)" data-i18n="cat_partners">🤝 Условия и Партнёры</button>
+<main class="wrap">
+<nav class="tree-nav">
+  <div class="tree-root active" onclick="filterCatalog('all', this)">🌳 Экосистема SPARTA Algo &amp; Risk HQ (Показать всё)</div>
+  <div class="tree-branches">
+    <div class="tree-item" onclick="filterCatalog('dev', this)">💻 Ветка 1: Разработка советников и панелей на заказ (MT4 / MT5)</div>
+    <div class="tree-item" onclick="filterCatalog('pro', this)">⚔️ Ветка 2: PRO Советники и Разгрузчики просадок (4 инструмента)</div>
+    <div class="tree-item" onclick="filterCatalog('free', this)">🎁 Ветка 3: Бесплатные утилиты и стратегия запуска от $10</div>
+    <div class="tree-item" onclick="filterCatalog('partners', this)">🤝 Ветка 4: Партнёрские брокеры и получение лицензий</div>
+  </div>
 </nav>
+
+
 
 
 
@@ -368,11 +431,17 @@ color: var(--muted); font-size: 12.5px; line-height: 1.55;
     </ul>
   </div>
 
-  <div class="moses-quote" style="margin-top: 18px; margin-bottom: 18px;" data-i18n="mon_box_html">
-    <strong>📊 Демонстрация работы мультивалютного кода (Live Forward Test):</strong><br>
-    Тестирование корзины из 20+ валютных пар под управлением алгоритмов SPARTA RSI+ и модуля контроля просадки (более 1 600 сделок, просадка 11.9%).<br>
-    <a href="https://myfxbook.com" target="_blank" style="color: var(--gold); font-weight: 600; display: inline-block; margin-top: 6px;">Открыть верифицированный мониторинг на Myfxbook ↗</a>
+    <div class="moses-quote" style="margin-top: 18px; margin-bottom: 18px;" data-i18n="mon_box_html">
+    <strong>📊 Демонстрация работы мультивалютного кода (Forward Test):</strong><br>
+    Тестирование корзины из 20+ валютных пар под управлением алгоритмов SPARTA RSI+ и модуля контроля просадки (более 1 600 сделок, прирост +17.43%, просадка 11.91%).
   </div>
+
+  <div class="btn-row">
+    <a href="https://myfxbook.com/members/vit2007/sparta-rsi/12317731/a3zu013NXESFrWf1YETO" rel="noopener noreferrer" class="btn btn-secondary">📈 Открыть мой мониторинг Myfxbook ↗</a>
+    <button type="button" class="btn btn-primary" onclick="toggleContacts(true)">📩 Обсудить ТЗ / Заказать код</button>
+  </div>
+</section>
+
 
   <div class="btn-row">
     <a href="https://t.me" target="_blank" class="btn btn-primary" data-i18n="dev_btn_tg" data-goatcounter-click="click-dev-telegram">Обсудить ТЗ в Telegram ↗</a>
@@ -432,8 +501,10 @@ amarkets_url: "https://amarkets.org/?g=40GN7K",
 
 dev_badge: "РАЗРАБОТКА НА ЗАКАЗ • MQL4 & MQL5",
 dev_title: "💻 РАЗРАБОТКА СОВЕТНИКОВ И ПАНЕЛЕЙ НА ЗАКАЗ (MT4 / MT5)",
-dev_body_html: "<p>Нужен собственный торговый робот, индикатор или утилита риск-менеджмента по вашему алгоритму? Пишу чистый, отказоустойчивый код под <strong>MetaTrader 4 и MetaTrader 5</strong>.</p><ul><li><strong>Советники любой сложности:</strong> сеточные и трендовые стратегии, скальперы, мультивалютные корзины и работа с отложенными ордерами.</li><li><strong>Профессиональные торговые панели (GUI):</strong> удобные интерфейсы на графике с кнопками, горячими клавишами, живой аналитикой и расчётом рисков (как в <em>Symbol Equity Guard</em> и <em>Unlocker PRO</em>).</li><li><strong>Утилиты и доработка чужого кода:</strong> добавление трала, безубытка, локирования, конвертация из MQL4 в MQL5 и исправление ошибок компиляции.</li><li><strong>Интеграция с Telegram и Email:</strong> отправка мгновенных алертов и отчётов о торговле прямо в ваш мессенджер.</li></ul><p><strong>Ориентировочная стоимость и сроки:</strong></p><ul><li>Скрипты, индикаторы, доработка готового советника — <strong>от $30</strong> (1–2 дня).</li><li>Полноценный торговый советник по вашему ТЗ — <strong>от $80</strong> (2–5 дней).</li><li>Сложные мультивалютные системы и панели управления — <strong>от $150</strong>.</li></ul>",
-mon_box_html: "<strong>📊 Демонстрация работы мультивалютного кода (Forward Test):</strong><br>Тестирование корзины из 20+ валютных пар под управлением алгоритмов SPARTA RSI+ и модуля контроля просадки (более 1 600 сделок, просадка 11.9%).<br><a href='https://myfxbook.com' target='_blank' style='color: var(--gold); font-weight: 600; display: inline-block; margin-top: 6px;'>Открыть верифицированный мониторинг на Myfxbook ↗</a>",
+
+mon_box_html: "<strong>📊 Демонстрация работы мультивалютного кода (Forward Test):</strong><br>Тестирование корзины из 20+ валютных пар под управлением алгоритмов SPARTA RSI+ и модуля контроля просадки (более 1 600 сделок, прирост +17.43%, просадка 11.91%).",
+
+
 dev_btn_tg: "Обсудить ТЗ в Telegram ↗",
 dev_btn_mql: "Заказать через MQL5 Фриланс ↗"
 
@@ -480,8 +551,10 @@ amarkets_url: "https://amarkets.com/?g=40GN7K",
 
 dev_badge: "CUSTOM DEVELOPMENT • MQL4 & MQL5",
 dev_title: "💻 CUSTOM EA & TRADING PANEL DEVELOPMENT (MT4 / MT5)",
-dev_body_html: "<p>Need a custom trading robot, indicator, or risk-management utility built to your exact strategy? I write clean, reliable code for both <strong>MetaTrader 4 and MetaTrader 5</strong>.</p><ul><li><strong>Expert Advisors of Any Complexity:</strong> Grid and trend-following strategies, scalpers, multi-currency baskets, and pending-order systems.</li><li><strong>On-Chart Trading Panels (GUI):</strong> Interactive dashboards with buttons, hotkeys, live analytics, and risk controls (like <em>Symbol Equity Guard</em> and <em>Unlocker PRO</em>).</li><li><strong>Utilities & Code Modification:</strong> Trailing stops, breakeven, hedging/locking modules, MQL4-to-MQL5 conversion, and bug fixing.</li><li><strong>Telegram & Email Integration:</strong> Instant trade alerts and scheduled account reports sent straight to your phone.</li></ul><p><strong>Estimated Pricing & Turnaround:</strong></p><ul><li>Scripts, indicators, or EA modifications — <strong>from $30</strong> (1–2 days).</li><li>Full custom Expert Advisor from scratch — <strong>from $80</strong> (2–5 days).</li><li>Complex multi-currency systems & dashboards — <strong>from $150</strong>.</li></ul>",
-mon_box_html: "<strong>📊 Multi-Currency Code Performance (Forward Test):</strong><br>Live forward test of a 20+ currency pair basket managed by SPARTA RSI+ and drawdown control modules (1,600+ trades executed, 11.9% max drawdown).<br><a href='https://myfxbook.com' target='_blank' style='color: var(--gold); font-weight: 600; display: inline-block; margin-top: 6px;'>View Verified Myfxbook Track Record ↗</a>",
+
+
+mon_box_html: "<strong>📊 Multi-Currency Code Performance (Forward Test):</strong><br>Live forward test of a 20+ currency pair basket managed by SPARTA RSI+ and drawdown control modules (1,600+ trades executed, +17.43% gain, 11.91% max drawdown).",
+
 dev_btn_tg: "Discuss Project on Telegram ↗",
 dev_btn_mql: "Hire via MQL5 Freelance ↗"
 
@@ -531,8 +604,10 @@ amarkets_url: "https://amarkets.com/?g=40GN7K",
 
 dev_badge: "定制开发服务 • MQL4 & MQL5",
 dev_title: "💻 定制开发 MT4 / MT5 交易 EA 与风控面板",
-dev_body_html: "<p>需要根据您的交易策略定制专属 EA、指标或风控工具？提供高稳定性、低延迟的 <strong>MetaTrader 4 与 MetaTrader 5</strong> 专业编程服务。</p><ul><li><strong>各类交易策略 EA：</strong> 网格、趋势跟踪、剥头皮、多货币对组合交易及挂单管理系统。</li><li><strong>交互式图表控制面板 (GUI)：</strong> 带有快捷按钮、键盘热键、实时统计与风险控制的高级界面（参考 <em>Symbol Equity Guard</em> 与 <em>Unlocker PRO</em>）。</li><li><strong>代码修改与工具开发：</strong> 添加移动止损、保本、对冲锁仓模块，MQL4 转 MQL5，以及代码报错修复。</li><li><strong>Telegram 与邮件推送集成：</strong> 交易信号、风控警报及定时账户报告自动推送至手机。</li></ul><p><strong>参考报价与开发周期：</strong></p><ul><li>脚本、指标或现有 EA 功能修改 — <strong>$30 起</strong>（1–2 天）。</li><li>根据需求文档从零编写完整 EA — <strong>$80 起</strong>（2–5 天）。</li><li>复杂多货币对系统及可视化控制面板 — <strong>$150 起</strong>。</li></ul>",
-mon_box_html: "<strong>📊 多货币对算法运行实测 (Forward Test)：</strong><br>SPARTA RSI+ 与浮亏控制模块同时管理 20+ 个货币对的实盘前瞻测试（累计执行 1,600+ 笔订单，最大回撤 11.9%）。<br><a href='https://myfxbook.com' target='_blank' style='color: var(--gold); font-weight: 600; display: inline-block; margin-top: 6px;'>查看 Myfxbook 认证监控记录 ↗</a>",
+
+mon_box_html: "<strong>📊 多货币对算法运行实测 (Forward Test)：</strong><br>SPARTA RSI+ 与浮亏控制模块同时管理 20+ 个货币对的实盘前瞻测试（累计执行 1,600+ 笔订单，收益 +17.43%，最大回撤 11.91%）。",
+
+
 dev_btn_tg: "在 Telegram 沟通需求 ↗",
 dev_btn_mql: "通过 MQL5 自由职业平台下单 ↗"
 
@@ -636,9 +711,15 @@ requestAnimationFrame(loop);
 loop();
 })();
 
-function filterCatalog(cat, btn) {
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+
+function toggleContacts(show) {
+  const modal = document.getElementById('contacts-modal');
+  if (modal) modal.style.display = show ? 'flex' : 'none';
+}
+
+function filterCatalog(cat, el) {
+  document.querySelectorAll('.tree-item, .tree-root').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
   
   const hero = document.querySelectorAll('.hero');
   const partnersGrid = document.querySelectorAll('.grid-2')[0];
@@ -647,9 +728,8 @@ function filterCatalog(cat, btn) {
   const proGrid = document.querySelectorAll('.grid-2')[1];
   const devBox = document.getElementById('freelance-section');
 
-  // Сначала показываем всё при выборе 'all'
-  [...hero, partnersGrid, stratBox, proTitle, proGrid, devBox].forEach(el => {
-    if (el) el.style.display = (cat === 'all') ? '' : 'none';
+  [...hero, partnersGrid, stratBox, proTitle, proGrid, devBox].forEach(item => {
+    if (item) item.style.display = (cat === 'all') ? '' : 'none';
   });
 
   if (cat === 'pro') {
@@ -665,6 +745,11 @@ function filterCatalog(cat, btn) {
     if (stratBox) stratBox.style.display = '';
   }
 }
+
+
+
+
+
 </script>
 <script>
 document.addEventListener('click', function(e) {
