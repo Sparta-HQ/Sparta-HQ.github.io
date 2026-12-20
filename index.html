@@ -151,6 +151,27 @@ border-radius: 8px;
 color: #fff;
 font-size: 13.5px;
 }
+/* ГОЛУБОЕ ОБЛАКО МОНИТОРИНГА НАД ДЕРЕВОМ */
+.tree-sky-cloud {
+position: relative; z-index: 2;
+margin: -24px -18px 18px;
+background: linear-gradient(180deg, rgba(28, 86, 158, 0.55) 0%, rgba(16, 48, 92, 0.25) 75%, transparent 100%);
+border-bottom: 1px solid rgba(88, 166, 255, 0.35);
+padding: 14px 20px 16px;
+display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+text-decoration: none;
+transition: 0.25s;
+}
+.tree-sky-cloud:hover {
+background: linear-gradient(180deg, rgba(36, 108, 196, 0.72) 0%, rgba(20, 62, 118, 0.35) 80%, transparent 100%);
+}
+.cloud-info { text-align: left; }
+.cloud-title { font-weight: 700; font-size: 14.5px; color: #79c0ff; display: flex; align-items: center; gap: 6px; }
+.cloud-sub { font-size: 12.5px; color: #c9d1d9; margin-top: 2px; }
+.cloud-badge {
+background: rgba(56, 139, 253, 0.2); border: 1px solid #58a6ff; color: #fff;
+font-weight: 700; font-size: 12.5px; padding: 7px 14px; border-radius: 99px; white-space: nowrap;
+}
 
 .sparta-tree-wrap {
 position: relative;
@@ -349,6 +370,17 @@ color: var(--muted); font-size: 12.5px; line-height: 1.55;
   <canvas id="tree-fireworks" class="tree-canvas-bg"></canvas>
 
   <div class="tree-layer">
+
+  <!-- ГОЛУБОЕ ОБЛАКО: МОНИТОРИНГ MYFXBOOK -->
+    <a href="https://myfxbook.com" target="_blank" rel="noopener noreferrer" class="tree-sky-cloud" data-goatcounter-click="click-sky-myfxbook">
+      <div class="cloud-info">
+        <div class="cloud-title" data-i18n="tr_cloud_t">☁️ ОБЛАКО СТАТИСТИКИ: Мониторинг мультивалютной системы SPARTA RSI+</div>
+        <div class="cloud-sub" data-i18n="tr_cloud_s">20+ валютных пар • 1 620+ сделок • Прирост +17.43% при просадке 11.91% (Live Forward Test)</div>
+      </div>
+      <div class="cloud-badge" data-i18n="tr_cloud_btn">📈 Открыть Myfxbook ↗</div>
+    </a>
+
+
     <!-- МАКУШКА: ЗВЕЗДА И ПОДАРКИ -->
     <div class="tree-crown-btn active" onclick="filterCatalog('all', this)">
       <span class="star-icon">⭐</span>
@@ -678,8 +710,9 @@ tr_right_b2: "📦 Сторонние проверенные роботы",
 tr_meadow_t: "🌱 ПОЛЯНА РАЗРАБОТКИ: Написание и правка советников на заказ (MT4 / MT5)",
 tr_meadow_s: "Индивидуальные роботы, панели управления и интеграция с Telegram • Мониторинг Myfxbook",
 tr_meadow_btn: "Открыть раздел →"
-
-
+tr_cloud_t: "☁️ ОБЛАКО СТАТИСТИКИ: Мониторинг мультивалютной системы SPARTA RSI+",
+tr_cloud_s: "20+ валютных пар • 1 620+ сделок • Прирост +17.43% при просадке 11.91% (Live Forward Test)",
+tr_cloud_btn: "📈 Открыть Myfxbook ↗"
 },
 en: {
 
@@ -743,8 +776,9 @@ tr_right_b2: "📦 Verified Third-Party Robots",
 tr_meadow_t: "🌱 DEV MEADOW: Custom EA Coding & Modification (MT4 / MT5)",
 tr_meadow_s: "Custom robots, GUI dashboards & Telegram integration • Live Myfxbook Track Record",
 tr_meadow_btn: "Open Section →"
-
-
+tr_cloud_t: "☁️ LIVE STATS CLOUD: Multi-Currency System Track Record (SPARTA RSI+)",
+tr_cloud_s: "20+ Currency Pairs • 1,620+ Trades • +17.43% Gain & 11.91% Drawdown (Forward Test)",
+tr_cloud_btn: "📈 View Myfxbook ↗"
 },
 
 
@@ -810,6 +844,11 @@ tr_right_b2: "📦 精选第三方实盘机器人",
 tr_meadow_t: "🌱 定制开发草坪：MT4 / MT5 策略编写与代码修改",
 tr_meadow_s: "定制 EA、图表控制面板及 Telegram 集成 • Myfxbook 实盘监控",
 tr_meadow_btn: "进入开发专区 →"
+
+tr_cloud_t: "☁️ 实盘数据云端：多货币对系统监控记录 (SPARTA RSI+)",
+tr_cloud_s: "20+ 个货币对 • 1,620+ 笔交易 • 收益 +17.43% / 最大回撤 11.91% (前瞻实测)",
+tr_cloud_btn: "📈 查看 Myfxbook ↗"
+
 
 
 }
