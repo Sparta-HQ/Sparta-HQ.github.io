@@ -479,6 +479,17 @@ main.wrap > h2.section-title {
     </div>
     <div class="meadow-cta" data-i18n="tr_meadow_btn">Открыть раздел →</div>
   </div>
+
+ <!-- ВТОРОЙ ФУНДАМЕНТ: ИИ-АВТОМАТИЗАЦИЯ ДЛЯ БИЗНЕСА -->
+  <div class="tree-meadow-banner" style="background: linear-gradient(90deg, #101b33 0%, #172747 50%, #101b33 100%); border-top: 2px solid #58a6ff;" onclick="filterCatalog('ai', this)">
+    <div class="meadow-text">
+      <div class="meadow-title">🤖 ИИ-АВТОМАТИЗАЦИЯ ДЛЯ БИЗНЕСА: Парсинг заявок, таблицы и боты (Python • GigaChat)</div>
+      <div class="meadow-sub">Разбор хаотичных сообщений и Excel в JSON через ИИ • Живая форма заявок со скриншотами в MAX</div>
+    </div>
+    <div class="meadow-cta" style="background: #58a6ff; color: #0b0e14;">Открыть / Тест ИИ →</div>
+  </div>
+
+
 </section>
 
 <section class="hero" style="padding-bottom: 0;">
@@ -732,7 +743,59 @@ main.wrap > h2.section-title {
     <button type="button" class="btn btn-primary" onclick="toggleContacts(true)">📩 Обсудить ТЗ / Заказать код</button>
   </div>
 </section>
+<!-- РАЗДЕЛ: ИИ-АВТОМАТИЗАЦИЯ ДЛЯ БИЗНЕСА И ЖИВАЯ ФОРМА ЗАЯВОК -->
+<section class="strategy-box" id="ai-business-section" style="border-color: #58a6ff; margin-top: 32px;">
+  <div class="badge" style="color: #79c0ff;">AI AUTOMATION • PYTHON • GIGACHAT • MAX / TELEGRAM</div>
+  <h3 style="color: #79c0ff;">🤖 ИИ-АВТОМАТИЗАЦИЯ ДЛЯ БИЗНЕСА И УМНЫЕ БОТЫ</h3>
 
+  <div>
+    <p>Помимо алготрейдинга на MQL4/MQL5, создаю прикладные микро-сервисы и инструменты автоматизации на <strong>Python</strong> с подключением нейросетей (<strong>GigaChat / LLM</strong>):</p>
+    <ul>
+      <li><strong>ИИ-анализатор входящих заявок и таблиц:</strong> автоматический разбор «грязных» сообщений клиентов, выгрузок Excel / Google Таблиц в строгий структурированный <strong>JSON</strong> с классификацией задач.</li>
+      <li><strong>Мгновенные уведомления в мессенджеры (MAX / Telegram):</strong> отправка готовых карточек заявок, отчётов и прикреплённых скриншотов прямо в рабочий чат руководителя или менеджера.</li>
+      <li><strong>Внутренние веб-панели управления (Streamlit / FastAPI):</strong> быстрые одностраничные дашборды и калькуляторы для сотрудников без сложной ручной вёрстки.</li>
+    </ul>
+  </div>
+
+  <div style="background: #0b0e14; border: 1px solid #2a3447; border-radius: 10px; padding: 18px; margin-top: 18px;">
+    <div style="color: #fff; font-weight: 700; margin-bottom: 12px; font-size: 15px;">
+      📩 Отправить заявку разработчику или протестировать ИИ-анализатор вживую:
+    </div>
+
+    <form id="sparta-ai-lead-form" style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+        <input type="text" name="client_name" placeholder="Ваше имя (например, Алексей)" required
+          style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px;">
+        <input type="text" name="contact" placeholder="Telegram (@ник), телефон или Email" required
+          style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px;">
+      </div>
+
+      <select name="topic"
+        style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px;">
+        <option value="Запрос PRO-версии за отзыв (скриншот)">⭐ Запрос PRO-версии за отзыв (прилагаю скриншот)</option>
+        <option value="Заказ разработки советника / панели (MT4/MT5)">💻 Заказ разработки советника / панели (MT4/MT5)</option>
+        <option value="ИИ-автоматизация для бизнеса (Python / Боты / Таблицы)">🤖 ИИ-автоматизация для бизнеса (Python / Боты / Таблицы)</option>
+        <option value="Тестовая заявка (проверка работы ИИ для HR / заказчика)">🧪 Тестовая заявка (проверка работы ИИ-анализатора)</option>
+      </select>
+
+      <textarea name="message" rows="3" placeholder="Напишите задачу в свободной форме, номер счёта MT5 или любой тестовый текст — GigaChat сам выделит суть и пришлёт карточку в MAX..." required
+        style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px; resize: vertical;"></textarea>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <label style="color: var(--muted); font-size: 13px; cursor: pointer;">
+          📎 Прикрепить скриншот (необязательно):
+          <input type="file" name="screenshot" accept="image/*" style="color: var(--text); margin-top: 4px; display: block;">
+        </label>
+
+        <button type="submit" id="sparta-ai-submit-btn" class="btn btn-primary" style="flex: 0 0 auto; padding: 0 22px;">
+          🚀 Отправить через ИИ в MAX
+        </button>
+      </div>
+
+      <div id="sparta-ai-status" style="font-size: 13.5px; margin-top: 4px; display: none;"></div>
+    </form>
+  </div>
+</section>
 
 
 
@@ -1085,7 +1148,12 @@ function filterCatalog(cat, el) {
   const proGrid = document.querySelectorAll('.grid-2')[3]; // 4 карточки PRO роботов (индекс 3!)
   const devBox = document.getElementById('freelance-section'); // Поляна разработки
 
-  [promoBox, howToBox, partnersGrid, verifiedSection, fleaSection, stratBox, proTitle, proGrid, devBox].forEach(item => {
+
+
+
+   const aiBox = document.getElementById('ai-business-section'); // ИИ-автоматизация для бизнеса
+
+  [promoBox, howToBox, partnersGrid, verifiedSection, fleaSection, stratBox, proTitle, proGrid, devBox, aiBox].forEach(item => {
     if (item) item.style.display = 'none';
   });
 
@@ -1105,10 +1173,55 @@ function filterCatalog(cat, el) {
     if (proGrid) proGrid.style.display = 'grid';
   } else if (cat === 'dev') {
     if (devBox) devBox.style.display = 'block';
+  } else if (cat === 'ai') {
+    if (aiBox) aiBox.style.display = 'block';
   }
 
   window.scrollTo({ top: document.querySelector('.sparta-tree-wrap').offsetHeight - 40, behavior: 'smooth' });
 }
+
+document.getElementById('sparta-ai-lead-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('sparta-ai-submit-btn');
+  const statusBox = document.getElementById('sparta-ai-status');
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Нейросеть разбирает заявку...';
+  statusBox.style.display = 'block';
+  statusBox.style.color = '#f5b82e';
+  statusBox.textContent = 'Отправка данных в GigaChat и MAX...';
+
+  try {
+    const formData = new FormData(form);
+    const endpoint = 'https://' + 'sparta-ai-sparta-hq.mia0.amvera.tech/submit-lead';
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      body: formData
+    });
+    const result = await response.json();
+
+    if (result.success) {
+      statusBox.style.color = '#4ade80';
+      statusBox.textContent = '✅ Готово! Заявка структурирована нейросетью и мгновенно доставлена разработчику в MAX.';
+      form.reset();
+    } else {
+      statusBox.style.color = '#f87171';
+      statusBox.textContent = '⚠️ Ошибка при отправке: ' + (result.message || 'попробуйте ещё раз');
+    }
+  } catch (err) {
+    statusBox.style.color = '#f87171';
+    statusBox.textContent = '⚠️ Ошибка соединения с сервером. Попробуйте через минуту.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🚀 Отправить через ИИ в MAX';
+  }
+});
+
+
+
+
+
 
 </script>
 <script>
