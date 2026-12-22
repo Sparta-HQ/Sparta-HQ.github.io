@@ -472,21 +472,11 @@ main.wrap > h2.section-title {
   </div>
 
   <!-- ПОЛЯНА-ФУНДАМЕНТ ПОД СТВОЛОМ: РАЗРАБОТКА -->
-  <div class="tree-meadow-banner" onclick="filterCatalog('dev', this)">
-    <div class="meadow-text">
-      <div class="meadow-title" data-i18n="tr_meadow_t">🌱 ПОЛЯНА РАЗРАБОТКИ: Написание и правка советников на заказ (MT4 / MT5)</div>
-      <div class="meadow-sub" data-i18n="tr_meadow_s">Индивидуальные роботы, панели управления, тралы и интеграция с Telegram • Мониторинг Myfxbook</div>
+   <div class="tree-meadow-banner" style="padding: 16px 20px;" onclick="filterCatalog('dev', this)">
+    <div class="meadow-text" style="flex: 1; padding-right: 12px;">
+      <div class="meadow-title" data-i18n="tr_meadow_t" style="line-height: 1.45;">🌱 ПОЛЯНА РАЗРАБОТКИ И ВАЙБКОДИНГА: Внутренние панели (дашборды) и калькуляторы • Парсинг Google Таблиц и заявок через LLM в JSON • API-боты с уведомлениями в MAX, Telegram и Email</div>
     </div>
-    <div class="meadow-cta" data-i18n="tr_meadow_btn">Открыть раздел →</div>
-  </div>
-
-  <!-- ВТОРОЙ ФУНДАМЕНТ (ЗЕМЛЯ / КОРНИ): ИИ-АВТОМАТИЗАЦИЯ ДЛЯ БИЗНЕСА -->
-  <div class="tree-meadow-banner" style="background: linear-gradient(90deg, #1b120c 0%, #2b1d14 50%, #1b120c 100%); border-top: 2px solid #9c6b43;" onclick="filterCatalog('ai', this)">
-    <div class="meadow-text">
-      <div class="meadow-title" style="color: #f3e5d8;">🪵 ЗЕМЛЯ И КОРНИ АВТОМАТИЗАЦИИ: ИИ-боты, таблицы и приём заявок (Python • GigaChat)</div>
-      <div class="meadow-sub" style="color: #d2b49c;">Разбор хаотичных сообщений и Excel в JSON через ИИ • Живая форма заявок со скриншотами в MAX</div>
-    </div>
-    <div class="meadow-cta" style="background: var(--gold); color: #0b0e14;">Открыть / Тест ИИ →</div>
+    <div class="meadow-cta" data-i18n="tr_meadow_btn" style="white-space: nowrap;">📩 Написать автору сайта →</div>
   </div>
 
 
@@ -588,6 +578,11 @@ main.wrap > h2.section-title {
       <div class="btn-row">
         <button type="button" class="btn btn-primary" onclick="toggleContacts(true)">📩 Claim EA via Telegram</button>
       </div>
+
+
+
+
+
     </div>
   </div>
 </section>
@@ -748,63 +743,62 @@ main.wrap > h2.section-title {
 </section>
 
 
+ <hr style="border: 0; border-top: 1px solid var(--border); margin: 24px 0;">
 
+  <div class="badge">VIBE CODING • AI AUTOMATION • PYTHON • GIGACHAT • API</div>
+  <h3>⚡ ВАЙБКОДИНГ И AI-АВТОМАТИЗАЦИЯ ДЛЯ БИЗНЕСА</h3>
+  <p>Быстро собираю внутренние микро-инструменты, веб-панели и связки с нейросетями (<strong>GigaChat / LLM</strong>) на <strong>Python</strong> для автоматизации рутины:</p>
+  <ul>
+    <li><strong>Парсинг таблиц и заявок через LLM в JSON:</strong> связывание Google Таблиц и Excel, отслеживание изменений, структурирование хаотичных сообщений и документов в единый формат.</li>
+    <li><strong>Вайбкодинг внутренних панелей (дашбордов) и калькуляторов:</strong> быстрая сборка одностраничных рабочих интерфейсов (Streamlit / FastAPI / Web) для отделов и менеджеров.</li>
+    <li><strong>Отказоустойчивые API-боты и уведомления:</strong> мгновенная доставка структурированных карточек заявок и скриншотов в <strong>MAX, Telegram и на почту</strong> с обработкой сетевых ошибок.</li>
+  </ul>
 
-</div>
-
-<!-- РАЗДЕЛ: ИИ-АВТОМАТИЗАЦИЯ ДЛЯ БИЗНЕСА И ЖИВАЯ ФОРМА ЗАЯВОК -->
-<section class="strategy-box" id="ai-business-section" style="border-color: #9c6b43; margin-top: 32px;">
-  <div class="badge" style="color: #d2b49c;">AI AUTOMATION • PYTHON • GIGACHAT • MAX / TELEGRAM</div>
-  <h3 style="color: var(--gold);">🪵 ИИ-АВТОМАТИЗАЦИЯ ДЛЯ БИЗНЕСА И УМНЫЕ БОТЫ</h3>
-
-  <div>
-    <p>Помимо алготрейдинга на MQL4/MQL5, создаю прикладные микро-сервисы и инструменты автоматизации на <strong>Python</strong> с подключением нейросетей (<strong>GigaChat / LLM</strong>):</p>
-    <ul>
-      <li><strong>ИИ-анализатор входящих заявок и таблиц:</strong> автоматический разбор «грязных» сообщений клиентов, выгрузок Excel / Google Таблиц в строгий структурированный <strong>JSON</strong> с классификацией задач.</li>
-      <li><strong>Мгновенные уведомления в мессенджеры (MAX / Telegram):</strong> отправка готовых карточек заявок, отчётов и прикреплённых скриншотов прямо в рабочий чат руководителя или менеджера.</li>
-      <li><strong>Внутренние веб-панели управления (Streamlit / FastAPI):</strong> быстрые одностраничные дашборды и калькуляторы для сотрудников без сложной ручной вёрстки.</li>
-    </ul>
-  </div>
-
-  <div style="background: #0b0e14; border: 1px solid #3a2a1e; border-radius: 10px; padding: 18px; margin-top: 18px;">
-    <div style="color: #fff; font-weight: 700; margin-bottom: 12px; font-size: 15px;">
-      📩 Отправить заявку разработчику или протестировать ИИ-анализатор вживую:
+  <!-- КОМПАКТНАЯ ФОРМА ОТПРАВКИ В СТИЛЕ ОКНА КОНТАКТОВ -->
+  <div style="background: #0b0e14; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 18px; max-width: 680px;">
+    <div style="color: #fff; font-weight: 700; font-size: 14.5px; margin-bottom: 10px;">
+      📩 Написать автору сайта (заявка обрабатывается нейросетью GigaChat и летит в MAX):
     </div>
 
-    <form id="sparta-ai-lead-form" style="display: flex; flex-direction: column; gap: 12px;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
-        <input type="text" name="client_name" placeholder="Ваше имя (например, Алексей)" required
-          style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px;">
+    <form id="sparta-ai-lead-form" style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;">
+        <input type="text" name="client_name" placeholder="Ваше имя" required
+          style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 13.5px;">
         <input type="text" name="contact" placeholder="Telegram (@ник), телефон или Email" required
-          style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px;">
+          style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 13.5px;">
       </div>
 
       <select name="topic"
-        style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px;">
+        style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 13.5px;">
         <option value="Запрос PRO-версии за отзыв (скриншот)">⭐ Запрос PRO-версии за отзыв (прилагаю скриншот)</option>
-        <option value="Заказ разработки советника / панели (MT4/MT5)">💻 Заказ разработки советника / панели (MT4/MT5)</option>
-        <option value="ИИ-автоматизация для бизнеса (Python / Боты / Таблицы)">🤖 ИИ-автоматизация для бизнеса (Python / Боты / Таблицы)</option>
-        <option value="Тестовая заявка (проверка работы ИИ для HR / заказчика)">🧪 Тестовая заявка (проверка работы ИИ-анализатора)</option>
+        <option value="Приглашение поучаствовать в проекте / удалённая работа">🤝 Приглашение поучаствовать в проекте / удалённая работа</option>
+        <option value="Вайбкодинг и AI-автоматизация для бизнеса (Python / Боты / Дашборды)">⚡ Вайбкодинг и AI-автоматизация для бизнеса (Python / Боты / Дашборды)</option>
+        <option value="Органайзер работы отдела и автоматизация входящих сообщений с мессенджеров">📊 Органайзер работы отдела и автоматизация входящих сообщений с мессенджеров</option>
+        <option value="Структурирование входящих заявок и документов через нейросеть Сбера (GigaChat)">🧠 Структурирование входящих заявок и документов через нейросеть Сбера (GigaChat)</option>
+        <option value="Разработка роботов и инструментов торговли">💻 Разработка роботов и инструментов торговли</option>
       </select>
 
-      <textarea name="message" rows="3" placeholder="Напишите задачу в свободной форме, номер счёта MT5 или любой тестовый текст — GigaChat сам выделит суть и пришлёт карточку в MAX..." required
-        style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px; resize: vertical;"></textarea>
+      <textarea name="message" rows="2" placeholder="Опишите задачу, предложение по проекту или номер счёта — нейросеть сама выделит главное и передаст разработчику..." required
+        style="padding: 8px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 13.5px; resize: vertical;"></textarea>
 
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-        <label style="color: var(--muted); font-size: 13px; cursor: pointer;">
-          📎 Прикрепить скриншот (необязательно):
-          <input type="file" name="screenshot" accept="image/*" style="color: var(--text); margin-top: 4px; display: block;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+        <label style="color: var(--muted); font-size: 12.5px; cursor: pointer;">
+          📎 Прикрепить скриншот или файл:
+          <input type="file" name="screenshot" accept="image/*" style="color: var(--text); font-size: 12px; margin-left: 6px;">
         </label>
 
-        <button type="submit" id="sparta-ai-submit-btn" class="btn btn-primary" style="flex: 0 0 auto; padding: 0 22px;">
-          🚀 Отправить через ИИ в MAX
+        <button type="submit" id="sparta-ai-submit-btn" class="btn btn-primary" style="flex: 0 0 auto; height: 34px; padding: 0 16px; font-size: 13px;">
+          🚀 Отправить автору
         </button>
       </div>
 
-      <div id="sparta-ai-status" style="font-size: 13.5px; margin-top: 4px; display: none;"></div>
+      <div id="sparta-ai-status" style="font-size: 13px; display: none;"></div>
     </form>
   </div>
 </section>
+
+
+
 
 </div>
 
@@ -881,6 +875,12 @@ tr_trunk_s: "Бесплатные индикаторы и скрипты • В 
 tr_right_h: "⚔️ ПЛАТНЫЕ СОВЕТНИКИ",
 tr_right_b1: "💎 Мои платные PRO-версии (4 шт.)",
 tr_right_b2: "📦 Сторонние проверенные роботы",
+
+tr_meadow_t: "🌱 ПОЛЯНА РАЗРАБОТКИ И ВАЙБКОДИНГА: Внутренние панели (дашборды) и калькуляторы • Парсинг Google Таблиц и заявок через LLM в JSON • API-боты с уведомлениями в MAX, Telegram и Email",
+tr_meadow_s: "",
+tr_meadow_btn: "📩 Написать автору сайта →",
+
+
 tr_meadow_t: "🌱 ПОЛЯНА РАЗРАБОТКИ: Написание и правка советников на заказ (MT4 / MT5)",
 tr_meadow_s: "Индивидуальные роботы, панели управления и интеграция с Telegram • Мониторинг Myfxbook",
 tr_meadow_btn: "Открыть раздел →",
@@ -1158,12 +1158,7 @@ function filterCatalog(cat, el) {
   const proGrid = document.querySelectorAll('.grid-2')[3]; // 4 карточки PRO роботов (индекс 3!)
   const devBox = document.getElementById('freelance-section'); // Поляна разработки
 
-
-
-
-   const aiBox = document.getElementById('ai-business-section'); // ИИ-автоматизация для бизнеса
-
-  [promoBox, howToBox, partnersGrid, verifiedSection, fleaSection, stratBox, proTitle, proGrid, devBox, aiBox].forEach(item => {
+ [promoBox, howToBox, partnersGrid, verifiedSection, fleaSection, stratBox, proTitle, proGrid, devBox].forEach(item => {
     if (item) item.style.display = 'none';
   });
 
@@ -1183,8 +1178,6 @@ function filterCatalog(cat, el) {
     if (proGrid) proGrid.style.display = 'grid';
   } else if (cat === 'dev') {
     if (devBox) devBox.style.display = 'block';
-  } else if (cat === 'ai') {
-    if (aiBox) aiBox.style.display = 'block';
   }
 
   window.scrollTo({ top: document.querySelector('.sparta-tree-wrap').offsetHeight - 40, behavior: 'smooth' });
