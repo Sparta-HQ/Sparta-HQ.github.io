@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-обработчик прайсов поставщиков для маркетплейсов (GigaChat)</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0e14;
+      color: #e6ebf5;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      padding: 28px 16px 60px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .top-note {
+      display: inline-block;
+      background: rgba(245, 184, 46, 0.12);
+      border: 1px solid #f5b82e;
+      color: #f5b82e;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 26px; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+    .sub { color: #9aa5b8; font-size: 15px; max-width: 760px; margin-bottom: 24px; }
+    .card {
+      background: #131822;
+      border: 1px solid #232b3a;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 740px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; color: #9aa5b8; margin-bottom: 6px; font-weight: 500; }
+    input[type="email"], input[type="file"] {
+      width: 100%;
+      background: #0b0e14;
+      border: 1px solid #232b3a;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-gold { background: #f5b82e; color: #0b0e14; font-weight: 700; }
+    .btn-gold:hover { background: #ffca4b; }
+    .btn-dark { background: #1c2331; color: #e6ebf5; border: 1px solid #2c364a; }
+    .btn-dark:hover { border-color: #f5b82e; color: #f5b82e; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #0b0e14;
+      border: 1px solid #232b3a;
+      font-size: 13.5px;
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #232b3a;
+    }
+    th { color: #f5b82e; font-weight: 600; background: #0b0e14; }
+    .tag-ok { color: #4ade80; font-weight: 600; }
+    .tag-warn { color: #f87171; font-weight: 600; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+    @media (max-width: 740px) { .steps { grid-template-columns: 1fr; } }
+    .step-box {
+      background: #131822;
+      border: 1px solid #232b3a;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .step-box strong { color: #f5b82e; display: block; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-note">⚡ Демо-инструмент для отдела маркетплейсов • Python + GigaChat API</div>
+  <h1>AI-обработчик прайсов поставщиков (Excel / CSV)</h1>
+  <p class="sub">
+    Загрузите любой исходный прайс-лист поставщика (с разными названиями колонок, пустыми ячейками или текстом) или запустите проверку на готовом демо-прайсе сумок. Нейросеть <strong>GigaChat</strong> сама приведёт позиции к единой таблице, выявит отсутствующие остатки и подготовит отчёт для выгрузки или отправки на почту.
+  </p>
+
+  <div class="steps">
+    <div class="step-box"><strong>1. Любой формат на входе</strong>Принимает .xlsx и .csv от разных поставщиков без ручной правки колонок.</div>
+    <div class="step-box"><strong>2. Разбор через GigaChat</strong>Выделяет артикул, чистое название, категорию, цену, остаток и подсвечивает проблемы.</div>
+    <div class="step-box"><strong>3. Отчёт и отправка</strong>Готовая таблица на экране, скачивание в CSV/Excel и отправка результата на Email.</div>
+  </div>
+
+  <div class="card">
+    <div class="grid-2">
+      <div>
+        <label for="price-file">Выберите файл прайса (.xlsx или .csv):</label>
+        <input type="file" id="price-file" accept=".xlsx,.xls,.csv">
+      </div>
+      <div>
+        <label for="recipient-email">Ваш Email для отправки готового отчёта (необязательно):</label>
+        <input type="email" id="recipient-email" placeholder="manager@company.ru">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-gold" id="btn-run-file">🚀 Разобрать мой файл через GigaChat</button>
+      <button type="button" class="btn btn-dark" id="btn-run-demo">👜 Проверить на демо-прайсе (Сумки и рюкзаки)</button>
+    </div>
+
+    <div id="status-box" class="status"></div>
+  </div>
+
+  <div class="card" id="result-card" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <h2 style="font-size: 18px; color: #fff;">📊 Результат разбора прайса</h2>
+      <div class="btn-row" style="margin-top: 0;">
+        <button type="button" class="btn btn-dark" id="btn-download-csv">⬇️ Скачать чистый CSV</button>
+        <button type="button" class="btn btn-gold" id="btn-send-email">📧 Отправить отчёт на Email</button>
+      </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Артикул</th>
+            <th>Наименование</th>
+            <th>Категория</th>
+            <th>Цена, ₽</th>
+            <th>Остаток</th>
+            <th>Статус сверки</th>
+          </tr>
+        </thead>
+        <tbody id="result-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = 'https://' + 'sparta-ai-sparta-hq.mia0.amvera.tech/parse-price';
+  let parsedItems = [];
+
+  const statusBox = document.getElementById('status-box');
+  const resultCard = document.getElementById('result-card');
+  const resultTbody = document.getElementById('result-tbody');
+
+  function setStatus(text, color) {
+    statusBox.style.display = 'block';
+    statusBox.style.color = color || '#e6ebf5';
+    statusBox.textContent = text;
+  }
+
+  function renderTable(items) {
+    parsedItems = items || [];
+    resultTbody.innerHTML = '';
+    if (!parsedItems.length) {
+      setStatus('⚠️ Не удалось извлечь строки из файла. Проверьте, что таблица не пустая.', '#f87171');
+      return;
+    }
+
+    parsedItems.forEach(row => {
+      const tr = document.createElement('tr');
+      const isOk = String(row.issue || '').toLowerCase() === 'ок' || String(row.issue || '').toLowerCase() === 'ok';
+      tr.innerHTML = `
+        <td><strong>${row.sku || '—'}</strong></td>
+        <td>${row.name || '—'}</td>
+        <td>${row.category || '—'}</td>
+        <td>${row.price ?? '0'}</td>
+        <td>${row.stock ?? '0'}</td>
+        <td class="${isOk ? 'tag-ok' : 'tag-warn'}">${row.issue || 'ОК'}</td>
+      `;
+      resultTbody.appendChild(tr);
+    });
+
+    resultCard.style.display = 'block';
+  }
+
+  async function sendFileToAI(fileObj) {
+    const btnFile = document.getElementById('btn-run-file');
+    const btnDemo = document.getElementById('btn-run-demo');
+    const emailVal = document.getElementById('recipient-email').value.trim();
+
+    btnFile.disabled = true;
+    btnDemo.disabled = true;
+    setStatus('⏳ Загружаем прайс и передаём строки в GigaChat для структурирования...', '#f5b82e');
+
+    try {
+      const formData = new FormData();
+      formData.append('file', fileObj);
+      formData.append('recipient_email', emailVal);
+
+      const res = await fetch(API_URL, { method: 'POST', body: formData });
+      const data = await res.json();
+
+      if (data.success && Array.isArray(data.items)) {
+        setStatus(`✅ Готово! GigaChat разобрал ${data.items.length} позиций из файла «${data.filename}».`, '#4ade80');
+        renderTable(data.items);
+      } else {
+        setStatus('⚠️ ' + (data.message || 'Ошибка при разборе файла'), '#f87171');
+      }
+    } catch (err) {
+      setStatus('⚠️ Ошибка соединения с сервером. Попробуйте через 15 секунд.', '#f87171');
+    } finally {
+      btnFile.disabled = false;
+      btnDemo.disabled = false;
+    }
+  }
+
+  document.getElementById('btn-run-file').addEventListener('click', () => {
+    const input = document.getElementById('price-file');
+    if (!input.files || !input.files[0]) {
+      setStatus('⚠️ Сначала выберите .xlsx или .csv файл либо нажмите кнопку демо-прайса справа.', '#f5b82e');
+      return;
+    }
+    sendFileToAI(input.files[0]);
+  });
+
+  document.getElementById('btn-run-demo').addEventListener('click', () => {
+    const demoCsv = [
+      'Код_поставщика;Товар (сырое название);Группа;Опт_руб;Склад_МСК',
+      'VR-1042;Сумка женская кросс-боди экокожа черная 24х18;Сумки женские;1850;14',
+      'VR-1088;Рюкзак городской унисекс влагозащитный серый 15.6";Рюкзаки;2490;0',
+      'VR-1105;Шоппер текстильный плотный бежевый с принтом;Шопперы;690;42',
+      'VR-1120;Сумка дорожная спортивная ручная кладь графит;Дорожные сумки;;5',
+      'VR-1154;Клатч вечерний на цепочке бордовый;Аксессуары;1420;0'
+    ].join('\n');
+    const demoFile = new File([demoCsv], 'demo_verona_bags.csv', { type: 'text/csv' });
+    sendFileToAI(demoFile);
+  });
+
+  document.getElementById('btn-download-csv').addEventListener('click', () => {
+    if (!parsedItems.length) return;
+    const header = ['Артикул', 'Наименование', 'Категория', 'Цена', 'Остаток', 'Статус'];
+    const rows = parsedItems.map(r => [r.sku, r.name, r.category, r.price, r.stock, r.issue]
+.map(v => "${String(v ?? '').replace(/"/g, '""')}").join(';'));
+const csvContent = '\uFEFF' + [header.join(';'), ...rows].join('\n');
+const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = 'structured_price_report.csv';
+link.click();
+});
+document.getElementById('btn-send-email').addEventListener('click', () => {
+if (!parsedItems.length) return;
+const emailVal = document.getElementById('recipient-email').value.trim();
+const lines = parsedItems.map(r => • [${r.sku}] ${r.name} — ${r.price} руб., остаток: ${r.stock} (${r.issue}));
+const subject = encodeURIComponent('Структурированный отчёт по прайсу (AI-обработчик)');
+const body = encodeURIComponent('Результат разбора прайса через GigaChat:\n\n' + lines.join('\n'));
+window.location.href = mailto:${emailVal}?subject=${subject}&body=${body};
+});
