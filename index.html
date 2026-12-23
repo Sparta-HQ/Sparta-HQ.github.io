@@ -363,6 +363,11 @@ main.wrap > h2.section-title {
 <header>
 <div class="wrap top-bar">
 <div class="brand">⚔️ SPARTA <span>Algo & Risk HQ</span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+  <button class="btn btn-primary" style="height: 34px; padding: 0 14px; font-size: 13px;" onclick="toggleLeadModal(true)">📩 Написать автору</button>
+  <button class="btn btn-secondary" style="height: 34px; padding: 0 14px; font-size: 13px;" onclick="toggleContacts(true)">📞 Контакты / Связь</button>
+
+
 <div style="display: flex; gap: 10px; align-items: center;">
   <button class="btn btn-secondary" style="height: 34px; padding: 0 14px; font-size: 13px;" onclick="toggleContacts(true)">📞 Контакты / Связь</button>
   <div class="lang-switch">
@@ -392,6 +397,16 @@ main.wrap > h2.section-title {
       <span>Email (без VPN):</span>
       <a href="mailto:Nocsus2007@gmail.com">Nocsus2007@gmail.com</a>
     </div>
+  </div>
+</div>
+
+<!-- ВСПЛЫВАЮЩЕЕ ОКНО ОТПРАВКИ ЗАЯВКИ В MAX -->
+<div class="modal-bg" id="lead-modal" onclick="if(event.target===this) toggleLeadModal(false)">
+  <div class="modal-card" style="max-width: 540px;">
+    <button class="modal-close" onclick="toggleLeadModal(false)">✕</button>
+    <h3 style="color: #fff; margin-bottom: 6px;">📩 Написать автору сайта</h3>
+    <p style="color: var(--muted); font-size: 13px; margin-bottom: 12px;">Заявка обрабатывается нейросетью GigaChat и мгновенно прилетает разработчику в MAX.</p>
+    <div id="lead-modal-body"></div>
   </div>
 </div>
 
@@ -1129,6 +1144,27 @@ function toggleContacts(show) {
   if (modal) modal.style.display = show ? 'flex' : 'none';
 }
 
+
+
+function toggleLeadModal(show) {
+  const modal = document.getElementById('lead-modal');
+  const body = document.getElementById('lead-modal-body');
+  const form = document.getElementById('sparta-ai-lead-form');
+  if (!modal || !body || !form) return;
+
+  if (show) {
+    if (!form.dataset.originParent) {
+      form.parentElement.id = 'lead-form-origin';
+      form.dataset.originParent = 'lead-form-origin';
+    }
+    body.appendChild(form);
+    modal.style.display = 'flex';
+  } else {
+    const origin = document.getElementById(form.dataset.originParent);
+    if (origin) origin.appendChild(form);
+    modal.style.display = 'none';
+  }
+}
 
 
 
