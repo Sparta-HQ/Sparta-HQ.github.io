@@ -360,15 +360,13 @@ main.wrap > h2.section-title {
 </style>
 </head>
 <body>
+
+
 <header>
 <div class="wrap top-bar">
 <div class="brand">⚔️ SPARTA <span>Algo & Risk HQ</span></div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
   <button class="btn btn-primary" style="height: 34px; padding: 0 14px; font-size: 13px;" onclick="toggleLeadModal(true)">📩 Написать автору</button>
-  <button class="btn btn-secondary" style="height: 34px; padding: 0 14px; font-size: 13px;" onclick="toggleContacts(true)">📞 Контакты / Связь</button>
-
-
-<div style="display: flex; gap: 10px; align-items: center;">
   <button class="btn btn-secondary" style="height: 34px; padding: 0 14px; font-size: 13px;" onclick="toggleContacts(true)">📞 Контакты / Связь</button>
   <div class="lang-switch">
     <button class="lang-btn active" onclick="setLang('ru')" id="btn-ru">RU</button>
@@ -378,6 +376,8 @@ main.wrap > h2.section-title {
 </div>
 </div>
 </header>
+
+
 
 <!-- ВСПЛЫВАЮЩЕЕ ОКНО КОНТАКТОВ -->
 <div class="modal-bg" id="contacts-modal" onclick="if(event.target===this) toggleContacts(false)">
