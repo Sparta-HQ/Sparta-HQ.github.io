@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI-обработчик прайсов поставщиков для маркетплейсов (GigaChat)</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -165,7 +165,7 @@
 </div>
 
 <script>
-  const API_URL = 'https://' + 'sparta-ai-sparta-hq.mia0.amvera.tech/parse-price';
+  const API_URL = 'https://sparta-ai-sparta-hq.mia0.amvera.tech/parse-price';
   let parsedItems = [];
 
   const statusBox = document.getElementById('status-box');
@@ -259,20 +259,27 @@
   document.getElementById('btn-download-csv').addEventListener('click', () => {
     if (!parsedItems.length) return;
     const header = ['Артикул', 'Наименование', 'Категория', 'Цена', 'Остаток', 'Статус'];
+
     const rows = parsedItems.map(r => [r.sku, r.name, r.category, r.price, r.stock, r.issue]
-.map(v => "${String(v ?? '').replace(/"/g, '""')}").join(';'));
-const csvContent = '\uFEFF' + [header.join(';'), ...rows].join('\n');
-const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-const link = document.createElement('a');
-link.href = URL.createObjectURL(blob);
-link.download = 'structured_price_report.csv';
-link.click();
-});
-document.getElementById('btn-send-email').addEventListener('click', () => {
-if (!parsedItems.length) return;
-const emailVal = document.getElementById('recipient-email').value.trim();
-const lines = parsedItems.map(r => • [${r.sku}] ${r.name} — ${r.price} руб., остаток: ${r.stock} (${r.issue}));
-const subject = encodeURIComponent('Структурированный отчёт по прайсу (AI-обработчик)');
-const body = encodeURIComponent('Результат разбора прайса через GigaChat:\n\n' + lines.join('\n'));
-window.location.href = mailto:${emailVal}?subject=${subject}&body=${body};
-});
+      .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';'));
+    const csvContent = '\uFEFF' + [header.join(';'), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'structured_price_report.csv';
+    link.click();
+  });
+
+  document.getElementById('btn-send-email').addEventListener('click', () => {
+    if (!parsedItems.length) return;
+    const emailVal = document.getElementById('recipient-email').value.trim();
+    const lines = parsedItems.map(r => '• [' + r.sku + '] ' + r.name + ' — ' + r.price + ' руб., остаток: ' + r.stock + ' (' + r.issue + ')');
+    const subject = encodeURIComponent('Структурированный отчёт по прайсу (AI-обработчик)');
+    const body = encodeURIComponent('Результат разбора прайса через GigaChat:\n\n' + lines.join('\n'));
+    window.location.href = 'mailto:' + emailVal + '?subject=' + subject + '&body=' + body;
+  });
+</script>
+</body>
+</html>
+
+
