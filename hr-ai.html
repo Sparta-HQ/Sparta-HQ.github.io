@@ -4,14 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI HR-Скринер откликов с hh.ru (Python + GigaChat)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: #0b0e14;
       color: #e6ebf5;
-      font-family: 'Inter', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 14.5px;
       line-height: 1.5;
       padding: 24px 16px 50px;
@@ -99,7 +97,7 @@
       border: 1px solid #232b3a;
       border-radius: 8px;
       padding: 10px 12px;
-      font-family: 'Inter', sans-serif;
+      font-family: inherit;
       font-size: 13px;
       color: #cbd5e1;
       resize: vertical;
@@ -178,7 +176,7 @@
 </div>
 
 <script>
- const API_URL = 'https://sparta-ai-sparta-hq.mia0.amvera.tech/api/screen-hr';
+  const API_URL = 'https://sparta-ai-sparta-hq.mia0.amvera.tech/api/screen-hr';
   const statusBox = document.getElementById('status-box');
   const tableContainer = document.getElementById('table-container');
 
@@ -212,7 +210,13 @@
       const data = await res.json();
 
       if (data.status === 'ok' && data.table) {
-        tableContainer.innerHTML = marked.parse(data.table);
+        const lines = data.table.split('\n').map(l => l.trim()).filter(l => l.startsWith('|') && !l.includes('---'));
+        if (lines.length > 1) {
+          const makeRow = (line, tag) => '<tr>' + line.split('|').slice(1, -1).map(c => `<${tag}>${c.trim()}</${tag}>`).join('') + '</tr>';
+          tableContainer.innerHTML = '<table><thead>' + makeRow(lines[0], 'th') + '</thead><tbody>' + lines.slice(1).map(l => makeRow(l, 'td')).join('') + '</tbody></table>';
+        } else {
+          tableContainer.innerHTML = '<pre style="white-space:pre-wrap;">' + data.table + '</pre>';
+        }
         setStatus('✅ Готово! GigaChat-2 проанализировал всех кандидатов и обновил таблицу.', '#4ade80');
       } else {
         setStatus('⚠️ ' + (data.message || 'Ошибка ответа сервера Amvera.'), '#f87171');
